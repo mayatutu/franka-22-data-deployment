@@ -1,0 +1,17 @@
+{
+  "head_image": {
+    "serial": "REPLACE_TARGET_SERIAL",
+    "npz": "REPLACE_INSTALLED_NPZ_PATH",
+    "sdk_json": "REPLACE_SDK_EXPORT_JSON"
+  },
+  "left_image": {
+    "serial": "REPLACE_TARGET_SERIAL",
+    "npz": "REPLACE_INSTALLED_NPZ_PATH",
+    "sdk_json": "REPLACE_SDK_EXPORT_JSON"
+  },
+  "right_image": {
+    "serial": "REPLACE_TARGET_SERIAL",
+    "npz": "REPLACE_INSTALLED_NPZ_PATH",
+    "sdk_json": "REPLACE_SDK_EXPORT_JSON"
+  }
+}

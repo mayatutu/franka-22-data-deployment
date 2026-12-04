@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "robot_model": "FR3",
+  "arm_id": "right",
+  "arm_ids": [
+    "right"
+  ],
+  "wrist_camera": "head_image",
+  "end_effector_frame": "panda_link8",
+  "base_to_world": [
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "joint_position_lower_rad": [],
+  "joint_position_upper_rad": [],
+  "joint_speed_limits_rad_s": [],
+  "joint_torque_limits_nm": [],
+  "limits_semantics": {},
+  "gripper_calibration": {},
+  "urdf": "fr3-kinematic.urdf",
+  "runtime_urdf": "runtime-panda-arm.urdf",
+  "control_limits": "control-limits.yaml",
+  "model_provenance": {
+    "geometry_commit": "7aeeddc449edf8d62b594f9e36a81da53e7796f9",
+    "geometry_source": "https://github.com/frankarobotics/franka_description",
+    "geometry_sha256": "44326830a6773dd6611cdf9947045eeb3276ea4e3ca47a05272816c862c8e386",
+    "urdf_scope": "Offline kinematic tree only; no visual, collision or inertial geometry. Never install as controller model."
+  },
+  "shared_streams": [
+    "B1",
+    "B2",
+    "B3",
+    "B5",
+    "B6"
+  ],
+  "scene_cameras": [
+    "left_image",
+    "right_image"
+  ],
+  "camera_serials": {},
+  "camera_calibration": "camera-calibration-source.json",
+  "camera_mounts": "camera-mounts.json",
+  "aperture_evidence": "aperture-evidence.json"
+}

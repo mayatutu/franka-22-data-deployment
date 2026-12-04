@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "robot_model": "FR3",
+  "arm_id": "right",
+  "arm_ids": [
+    "right"
+  ],
+  "wrist_camera": "head_image",
+  "end_effector_frame": "panda_link8",
+  "base_to_world": [
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "joint_position_lower_rad": [
+    -2.7437,
+    -1.7837,
+    -2.9007,
+    -3.0421,
+    -2.8065,
+    0.5445,
+    -3.0159
+  ],
+  "joint_position_upper_rad": [
+    2.7437,
+    1.7837,
+    2.9007,
+    -0.1518,
+    2.8065,
+    4.5169,
+    3.0159
+  ],
+  "joint_speed_limits_rad_s": [
+    2.075,
+    2.075,
+    2.075,
+    2.075,
+    2.51,
+    2.51,
+    2.51
+  ],
+  "joint_torque_limits_nm": [
+    87.0,
+    87.0,
+    87.0,
+    87.0,
+    12.0,
+    12.0,
+    12.0
+  ],
+  "limits_semantics": {
+    "position": "FR3 model bounds from deployed robot_model config",
+    "torque": "deployed model torque limits; controller limits are smaller",
+    "speed": "deployed control limits (include conservative margin); not nominal hardware maximum"
+  },
+  "gripper_calibration": {
+    "min_width_m": 0.0,
+    "max_width_m": 0.0855,
+    "larger_is_more_open": true,
+    "aperture_verified": false,
+    "width_source": "native encoder width in m; paired actual apertures retained; no fitted/extrapolated mapping",
+    "installed_driver_max_width_m": 0.085,
+    "minimum_source": "user_confirmed",
+    "verification_status": "two_point_checked",
+    "paired_measurements": [
+      {
+        "actual_width_m": 0.0855,
+        "native_width_m": 0.08500000089406967,
+        "source_sha256": "6b30c3522f60ade75444de3cf249c8b99fa12f7112e52a6ad22a4e99b079d46e"
+      },
+      {
+        "actual_width_m": 0.043,
+        "native_width_m": 0.042687226086854935,
+        "source_sha256": "6b30c3522f60ade75444de3cf249c8b99fa12f7112e52a6ad22a4e99b079d46e"
+      }
+    ],
+    "full_range_accuracy": "not_validated"
+  },
+  "urdf": "fr3-kinematic.urdf",
+  "runtime_urdf": "runtime-panda-arm.urdf",
+  "control_limits": "control-limits.yaml",
+  "model_provenance": {
+    "geometry_commit": "7aeeddc449edf8d62b594f9e36a81da53e7796f9",
+    "geometry_source": "https://github.com/frankarobotics/franka_description",
+    "geometry_sha256": "44326830a6773dd6611cdf9947045eeb3276ea4e3ca47a05272816c862c8e386",
+    "urdf_scope": "Offline kinematic tree only; no visual, collision or inertial geometry. Never install as controller model."
+  },
+  "shared_streams": [
+    "B1",
+    "B2",
+    "B3",
+    "B5",
+    "B6"
+  ],
+  "scene_cameras": [
+    "left_image",
+    "right_image"
+  ],
+  "camera_serials": {
+    "head_image": "12563148",
+    "left_image": "32038054",
+    "right_image": "34439143"
+  },
+  "camera_calibration": "camera-calibration-source.json",
+  "camera_mounts": "camera-mounts.json",
+  "aperture_evidence": "aperture-evidence.json"
+}

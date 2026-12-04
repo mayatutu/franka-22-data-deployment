@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eval Station</title>
+<style>
+:root{
+  --bg:#f3e8dc;--glass:rgba(255,250,244,.80);--glass2:rgba(255,248,240,.62);--edge:rgba(255,255,255,.65);--line:rgba(120,80,50,.16);
+  --fg:#2b1f17;--mut:#7c6656;--acc:#b4532a;--acc2:rgba(180,83,42,.12);--ok:#2f8a4c;--okbg:rgba(47,138,76,.13);
+  --bad:#c9372c;--badbg:rgba(201,55,44,.12);--warn:#b26a00;--warnbg:rgba(214,140,20,.15);--info:#3d63c9;--infobg:rgba(61,99,201,.12);
+  --A:#4565d8;--B:#c2457f;--shadow:0 1px 2px rgba(60,30,10,.06),0 10px 30px rgba(60,30,10,.10);--r:18px;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#17110d;--glass:rgba(34,26,21,.84);--glass2:rgba(44,34,28,.7);--edge:rgba(255,220,190,.10);--line:rgba(255,220,190,.12);
+  --fg:#f4e9df;--mut:#b5a191;--acc:#f08a5d;--acc2:rgba(240,138,93,.16);--ok:#5ccf86;--okbg:rgba(92,207,134,.14);
+  --bad:#ff6b5e;--badbg:rgba(255,107,94,.14);--warn:#f2b64e;--warnbg:rgba(242,182,78,.14);--info:#8aa6ff;--infobg:rgba(138,166,255,.14);
+  --A:#7d93ff;--B:#f07fb4;--shadow:0 1px 2px rgba(0,0,0,.3),0 12px 34px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--fg);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:transparent}
+/* background: CSS gradients painted once, no canvas or blur. Each step has its own colours, which
+   cross-fade over a second; the layer drifts slowly by transform only, which the GPU composites for free. */
+@property --c1{syntax:'<color>';inherits:true;initial-value:#f6b97c}
+@property --c2{syntax:'<color>';inherits:true;initial-value:#ef8f6d}
+@property --c3{syntax:'<color>';inherits:true;initial-value:#f9dcae}
+body{--c1:#f6b97c;--c2:#ef8f6d;--c3:#f9dcae;transition:--c1 1.2s,--c2 1.2s,--c3 1.2s}
+body[data-mood=record]{--c1:#f4a868;--c2:#e5785c;--c3:#fbe1b6}
+body[data-mood=A]{--c1:#f2a066;--c2:#8a9cf0;--c3:#f6cfa2}
+body[data-mood=B]{--c1:#f2a066;--c2:#e68ab8;--c3:#f6cfa2}
+body[data-mood=stop]{--c1:#ee6a58;--c2:#f08a5d;--c3:#f6b9a0}
+body[data-mood=done]{--c1:#a9dcab;--c2:#f2bf7d;--c3:#f7e2b9}
+body[data-mood=error]{--c1:#e7846f;--c2:#d9a27a;--c3:#f3cdb4}
+body[data-mood=review]{--c1:#f2c27f;--c2:#dfa37c;--c3:#f7e3c5}
+.bg{position:fixed;inset:-6vmax;z-index:-2;pointer-events:none;will-change:transform;animation:drift 45s ease-in-out infinite alternate;
+  background:radial-gradient(42% 48% at 20% 26%,var(--c1),transparent 72%),radial-gradient(40% 46% at 82% 30%,var(--c2),transparent 72%),
+    radial-gradient(55% 48% at 50% 96%,var(--c3),transparent 72%),radial-gradient(35% 35% at 60% 55%,rgba(255,255,255,.35),transparent 70%)}
+@keyframes drift{to{transform:translate3d(3vmax,-2vmax,0)}}
+@media (prefers-color-scheme:dark){.bg{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.bg{animation:none}}
+.vignette{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(90,45,20,.10))}
+@media (prefers-color-scheme:dark){.vignette{background:radial-gradient(120% 90% at 50% 40%,transparent 50%,rgba(0,0,0,.35))}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.glass,.card{background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shadow)}
+.card{border-radius:var(--r);padding:20px;transition:transform .2s,box-shadow .2s}
+button{font:inherit;cursor:pointer;border-radius:12px;padding:10px 18px;background:var(--glass2);color:var(--fg);border:1px solid var(--line);transition:transform .15s,filter .15s,background .2s}
+button:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.04)}
+button:active:not(:disabled){transform:translateY(0) scale(.98)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--acc);color:#fff;border-color:transparent;font-weight:600;box-shadow:0 6px 18px color-mix(in srgb,var(--acc) 35%,transparent)}
+button.big{padding:14px 28px;font-size:17px;border-radius:14px}
+button.danger{background:var(--bad);color:#fff;border-color:transparent}
+button.ghost{background:transparent;border-color:transparent}
+button.small{padding:6px 12px;font-size:13px;border-radius:9px}
+input,textarea,select{font:inherit;color:var(--fg);background:var(--glass2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--acc);outline-offset:0;border-color:transparent}
+textarea{resize:vertical;min-height:90px}
+label{display:block;font-weight:600;font-size:12px;margin:14px 0 6px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.mut{color:var(--mut)}
+.eyebrow{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--acc)}
+header{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 82%,transparent)}
+.bar{max-width:1320px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .logo{width:38px;height:38px;border-radius:12px 12px 6px 6px;background:linear-gradient(160deg,var(--acc),#e7a35a);display:grid;place-items:center;color:#fff;font:600 19px var(--serif);box-shadow:0 4px 14px color-mix(in srgb,var(--acc) 40%,transparent)}
+.brand b{font:600 20px var(--serif);letter-spacing:.02em}
+.steps{display:flex;gap:4px;margin-left:auto;padding:5px;border-radius:14px}
+.steps button{border:0;background:transparent;padding:8px 16px;display:flex;align-items:center;gap:8px;color:var(--mut)}
+.steps button.on{background:var(--acc2);color:var(--acc);font-weight:600}
+.steps .n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--line);color:var(--fg);transition:.2s}
+.steps button.on .n{background:var(--acc);color:#fff}
+.steps button.done .n{background:var(--ok);color:#fff}
+main{max-width:1320px;margin:0 auto;padding:28px 20px 70px}
+.view{display:none}.view.on{display:block;animation:rise .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.view.on{animation:none}}
+h1{font:500 40px/1.1 var(--serif);margin:6px 0 8px;letter-spacing:-.01em}
+h1 em{color:var(--acc)}
+h2{font-size:18px;margin:0}
+.lead{color:var(--mut);margin:0;max-width:640px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.spread{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.grid{display:grid;gap:16px}
+.checks{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+.check{display:flex;gap:14px;align-items:flex-start}
+.check:hover{transform:translateY(-2px)}
+.check .body{flex:1;min-width:0}
+.check .detail{color:var(--mut);font-size:14px;margin-top:2px;word-break:break-word}
+.check .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ico{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:19px;font-weight:700;background:var(--glass2);color:var(--mut);border:1px solid var(--line);transition:.25s}
+.ico.ok{background:var(--ok);color:#fff;border-color:transparent;box-shadow:0 0 0 6px var(--okbg);animation:pop .35s}
+.ico.fail{background:var(--bad);color:#fff;border-color:transparent;box-shadow:0 0 0 6px var(--badbg)}
+.ico.running{border:3px solid var(--acc2);border-top-color:var(--acc);animation:spin .8s linear infinite;font-size:0;will-change:transform}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.check.wide{grid-column:1/-1}
+.cams{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.cam{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:4/3;display:grid;place-items:center;color:#998;font-size:13px}
+.cam img{width:100%;height:100%;object-fit:cover;display:block}
+.cam .tag{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:3px 9px;border-radius:20px;display:flex;gap:6px;align-items:center}
+.tick{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--ok);color:#fff;font-size:11px}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.two{display:grid;grid-template-columns:minmax(320px,440px) 1fr;gap:20px;align-items:start}
+@media(max-width:960px){.two{grid-template-columns:1fr!important}.cams{grid-template-columns:1fr}}
+.live{position:relative;background:#000;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;box-shadow:var(--shadow);transition:box-shadow .4s}
+.live.A{box-shadow:0 0 0 3px var(--A),var(--shadow)}.live.B{box-shadow:0 0 0 3px var(--B),var(--shadow)}
+.live.stopping{box-shadow:0 0 0 4px var(--bad),0 0 60px color-mix(in srgb,var(--bad) 45%,transparent)}
+.live img{width:100%;height:100%;object-fit:contain;display:block}
+.live .empty{position:absolute;inset:0;display:grid;place-items:center;color:#bba;text-align:center;padding:20px}
+.overlay{position:absolute;left:0;right:0;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.overlay.top{top:0;background:linear-gradient(rgba(0,0,0,.5),transparent)}
+.overlay.bot{bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.6));flex-direction:column;align-items:stretch}
+.chip{background:rgba(20,14,10,.5);color:#fff;padding:6px 12px;border-radius:30px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.chip.A{background:var(--A)}.chip.B{background:var(--B)}
+.dot{position:relative;width:9px;height:9px;border-radius:50%;background:#ff4d4d}
+.dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:#ff4d4d;animation:pulse 1.4s ease-out infinite}
+@keyframes pulse{from{transform:scale(1);opacity:.7}to{transform:scale(2.8);opacity:0}}
+.prog{height:8px;border-radius:8px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:8px}
+.prog>div{height:100%;background:linear-gradient(90deg,#f5b26b,#e8704a);width:0;transition:width .3s}
+.stepnums{color:#fff;font-variant-numeric:tabular-nums;font-size:14px;display:flex;justify-content:space-between}
+.timeline{display:grid;gap:10px;margin:16px 0}
+.tl{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--glass2);border:1px solid var(--line);transition:.25s}
+.tl .ico{width:30px;height:30px;font-size:14px;box-shadow:none}
+.tl.cur{border-color:var(--acc);background:var(--acc2)}
+/* the kill switch */
+.kill{width:100%;padding:22px 18px;border-radius:18px;border:0;background:radial-gradient(120% 140% at 50% 0%,#ff5a4a,#c4231a);color:#fff;
+  font-weight:800;font-size:22px;letter-spacing:.08em;display:flex;flex-direction:column;align-items:center;gap:4px;
+  box-shadow:0 10px 30px rgba(200,35,26,.45),inset 0 1px 0 rgba(255,255,255,.35);position:relative}
+.kill::after{content:"";position:absolute;inset:0;border-radius:inherit;border:3px solid rgba(255,90,70,.7);pointer-events:none;animation:ring 2s ease-out infinite}
+.kill small{font-weight:500;font-size:12px;letter-spacing:.02em;opacity:.9}
+.kill:hover:not(:disabled){filter:brightness(1.08)}
+@keyframes ring{from{transform:scale(1);opacity:1}to{transform:scale(1.06,1.22);opacity:0}}
+kbd{font:600 11px ui-monospace,monospace;border:1px solid rgba(255,255,255,.5);border-radius:5px;padding:1px 5px}
+.banner{border-radius:14px;padding:12px 16px;margin-bottom:16px;display:flex;gap:10px;align-items:flex-start}
+.banner.warn{background:var(--warnbg);color:var(--warn)}
+.banner.bad{background:var(--badbg);color:var(--bad)}
+.banner.ok{background:var(--okbg);color:var(--ok)}
+.banner.info{background:var(--infobg);color:var(--info)}
+details.log{margin-top:16px}
+details.log summary{cursor:pointer;color:var(--mut);font-size:14px}
+pre{background:var(--glass2);border:1px solid var(--line);border-radius:12px;padding:12px;max-height:280px;overflow:auto;font-size:12px;white-space:pre-wrap;word-break:break-word;margin:8px 0 0}
+.modal{position:fixed;inset:0;background:rgba(30,18,10,.55);display:none;place-items:center;z-index:20;padding:20px}
+.modal.on{display:grid;animation:rise .25s}
+.modal .card{max-width:540px;width:100%;padding:30px}
+#modal .card{max-width:820px;max-height:92vh;overflow:auto;background:var(--bg)}
+.scene-reference-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.scene-reference-images img{width:100%;height:auto;display:block;border-radius:10px}
+@media(max-width:600px){.scene-reference-images{grid-template-columns:1fr}}
+.modal h2{font:500 26px var(--serif);margin-bottom:8px}
+.modal .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:22px;flex-wrap:wrap}
+.revgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:960px){.revgrid{grid-template-columns:1fr}}
+.evlist{display:grid;gap:6px;max-height:280px;overflow:auto;padding:8px}
+.evitem{text-align:left;padding:10px 12px 10px 14px;border-radius:12px;border:1px solid transparent;background:transparent;display:block;width:100%;position:relative;overflow:hidden}
+.evitem::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:4px;border-radius:4px;background:var(--st,var(--line))}
+.evitem.on{background:var(--acc2);border-color:var(--acc)}
+.evitem .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:.04em;color:#fff;background:var(--st)}
+.st-review{--st:#d98b0b}.st-scored{--st:#3d63c9}.st-submitted{--st:#2f8a4c}.st-discarded{--st:#c9372c}.st-superseded{--st:#8c8178}.st-interrupted{--st:#c46a2a}
+.filters{display:flex;gap:6px;flex-wrap:wrap;padding:2px 10px 8px}
+.filters button{padding:5px 11px;font-size:13px;border-radius:20px;display:inline-flex;align-items:center;gap:6px}
+.filters button.on{background:var(--acc);color:#fff;border-color:transparent}
+.filters .n{font-size:11px;font-weight:700;min-width:18px;padding:0 5px;border-radius:10px;background:var(--line);text-align:center}
+.filters button.on .n{background:rgba(255,255,255,.25)}
+.ab{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(max-width:1100px){.ab{grid-template-columns:1fr}}
+.side{border-top:4px solid var(--sc)}
+.side.A{--sc:var(--A)}.side.B{--sc:var(--B)}
+.vmain{width:100%;border-radius:12px;background:#000;aspect-ratio:4/3;display:block}
+.vsmall{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:8px}
+.vsmall video{width:100%;border-radius:10px;background:#000;aspect-ratio:4/3}
+.score{display:flex;align-items:center;gap:14px;margin-top:6px}
+.score input[type=range]{flex:1;accent-color:var(--sc);padding:0;background:none;border:0}
+.score .num{width:84px;text-align:center;font-size:20px;font-weight:700}
+.factor{margin-top:18px}.fname{font-weight:700}
+.fsides{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin:4px 0 6px}
+.fsides span:first-child{color:var(--A)}.fsides span:last-child{color:var(--B)}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--glass2)}
+.scale button{border:0;border-radius:0;border-left:1px solid var(--line);background:transparent;padding:14px 6px;font-size:13px;transition:background .15s,color .15s}
+.scale button:first-child{border-left:0}
+.scale button:hover:not(:disabled){transform:none;background:var(--acc2)}
+.scale button.sa.on{background:var(--A);color:#fff}.scale button.sb.on{background:var(--B);color:#fff}.scale button.mid.on{background:var(--fg);color:var(--bg)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{padding:14px;font-weight:600}
+.seg button.on{background:var(--acc);color:#fff;border-color:transparent}
+.seg button[data-pref=A].on{background:var(--A)}.seg button[data-pref=B].on{background:var(--B)}
+.gen{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.gen label{margin:0}
+.shimmer{background:linear-gradient(90deg,var(--glass2) 25%,var(--acc2) 50%,var(--glass2) 75%);background-size:200% 100%;animation:sh 1.2s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.keyrows{display:grid;gap:6px;margin-top:10px;min-width:0}
+.keyrow{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;line-height:1.25;padding:7px 10px;border-radius:10px;background:var(--glass2)}
+.keyrow .kname{min-width:0}.keyrow .kname b,.keyrow .kname small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.keyrow .kname small{color:var(--mut);font-size:12px}
+.keyrow .kdot{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff;background:var(--ok)}
+.keyrow.bad .kdot{background:var(--bad)}.keyrow .kmsg{color:var(--mut);text-align:right}.keyrow.bad .kmsg{color:var(--bad);font-weight:600}
+code{font:12px ui-monospace,monospace;background:var(--glass2);padding:1px 5px;border-radius:5px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(10px);background:var(--fg);color:var(--bg);padding:12px 20px;border-radius:14px;box-shadow:var(--shadow);z-index:30;opacity:0;transition:.25s;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.pill{font-size:13px;padding:5px 12px;border-radius:20px;display:flex;gap:8px;align-items:center;color:var(--mut)}
+.pill .d{width:8px;height:8px;border-radius:50%;background:var(--mut)}
+.pill.ok .d{background:var(--ok);box-shadow:0 0 0 4px var(--okbg)}.pill.fail .d{background:var(--bad)}.pill.running .d{background:var(--warn)}
+
+fieldset{border:0;margin:0;padding:0}fieldset:disabled{opacity:.48}
+.station-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.stats-table{width:100%;border-collapse:collapse}
+.stats-table td,.stats-table th{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
+@media(max-width:700px){header .bar{flex-wrap:wrap}.station-tools{width:100%}.stats-table{font-size:13px}
+header .steps{width:100%;display:grid;grid-template-columns:repeat(2,1fr)}header .steps button{white-space:nowrap;justify-content:flex-start}.steps .n{flex-shrink:0}}
+
+/* The hub scrolls the whole page; overlays stay within its visible viewport. */
+.embedded .modal{top:var(--hub-visible-top,0px);bottom:auto;height:var(--hub-visible-height,100vh)}
+.embedded .modal .card,.embedded #modal .card{max-height:calc(var(--hub-visible-height,100vh) - 40px);overflow:auto}
+.embedded .toast{bottom:auto;top:calc(var(--hub-visible-top,0px) + var(--hub-visible-height,100vh) - 24px);transform:translate(-50%,calc(-100% + 10px));transition:opacity .25s,transform .25s}
+.embedded .toast.on{transform:translate(-50%,-100%)}
+
+/* Review sizing follows both the available viewport and each video's aspect ratio. */
+#evdetail,.review-player,.review-player .side{min-width:0}
+.review-player{--A:var(--acc);--B:var(--acc);--info:var(--acc);--infobg:var(--acc2)}
+.review-player-tabs{display:flex;gap:8px;margin:0 0 6px}
+.review-player-tabs button{flex:1;font-weight:700;padding:5px 12px}
+.review-player-tabs button[aria-selected=true]{background:var(--acc);color:white;border-color:transparent}
+.review-player .side{padding:12px}
+.review-player .side[hidden]{display:none}
+.review-toolbar{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap}
+.review-title{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 180px}
+.review-title .chip{flex-shrink:0;padding:3px 8px}
+.review-title [data-user-text]{min-width:0;overflow-wrap:anywhere}
+.review-toolbar .row{gap:6px}
+.review-player .playback{display:flex;align-items:center;gap:10px;margin-top:6px!important;min-width:0}
+.review-player .playback input{flex:1;min-width:0;width:0;height:24px;padding:0;border:0;background:none;accent-color:var(--acc)}
+.review-player .playback .spread{gap:8px;flex-wrap:nowrap;font-size:12px;font-variant-numeric:tabular-nums}
+.review-player .review-stop{padding:4px 8px;margin:6px 0 0!important;font-size:12px;line-height:1.5}
+.review-cameras{display:grid;gap:8px;margin:8px auto 0;max-width:100%;width:100%;aspect-ratio:2/1;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr}
+.review-camera{position:relative;min-width:0;min-height:0;background:#000;border-radius:8px;overflow:hidden}
+.review-camera.main{grid-column:1;grid-row:1/3}
+.review-cameras[data-layout=stacked] .main{grid-column:1/3;grid-row:1}
+.review-cameras[data-camera-count="1"] .main,.review-cameras[data-camera-count="2"] .main{grid-column:auto;grid-row:auto}
+.review-camera video{width:100%;height:100%;aspect-ratio:auto;object-fit:contain;display:block;border-radius:0}
+.review-camera .camera-name{position:absolute;left:6px;bottom:5px;padding:1px 6px;background:#000a;color:white;border-radius:4px;font-size:12px;pointer-events:none}
+.review-score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:center;margin-top:6px}
+.review-score>label{margin:0;text-transform:none;letter-spacing:0}
+.review-score .score{margin:0;gap:8px;min-width:0}
+.review-score .score input[type=range]{min-width:0}
+.review-score .score .num{width:58px;font-size:16px;padding:3px 6px;border-radius:8px}
+.review-score .score-ticks{grid-column:2;display:flex;justify-content:space-between;font-size:11px}
+.b6-stage{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:12px;color:var(--mut);font-size:13px}
+.b6-stage strong{color:var(--mut);font-weight:500}
+.b6-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:18px}
+.b6-field{min-width:0}.b6-field>label{display:block;margin:0 0 8px;text-transform:none;letter-spacing:0;font-size:13px;font-weight:700}
+.b6-buttons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.b6-buttons button{padding:12px 4px;font-size:15px;font-weight:600;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--glass2);color:var(--fg)}
+.b6-buttons button.on{background:#b85a25;color:#fff;border-color:#b85a25;box-shadow:0 0 0 1px #b85a25}
+.b6-buttons button:focus-visible{outline:3px solid var(--info);outline-offset:3px}
+.b6-buttons button:disabled{opacity:.55;cursor:default}
+@media(max-width:480px){
+ .review-score{grid-template-columns:minmax(0,1fr)}
+ .review-score .score-ticks{grid-column:1}
+ .review-score>label{margin-bottom:2px}
+ .b6-grid{grid-template-columns:1fr}
+}
+
+/* Visible only while the existing playback state reports a data wait. */
+.video-buffering{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);align-items:center;gap:10px;white-space:nowrap;padding:10px 14px;border-radius:12px;background:rgba(30,20,14,.85);color:#fff;font-size:14px;pointer-events:none}
+.side:has([data-playstate][data-buffering=true]) .video-buffering{display:flex}
+.buffer-spinner{width:22px;height:22px;flex-shrink:0;border:3px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:review-buffer-spin .8s linear infinite}
+@keyframes review-buffer-spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="vignette"></div><div class="grain"></div>
+<header><div class="bar">
+  <div class="brand"><div class="logo">E</div><div><b>Eval Station</b><div class="mut" style="font-size:12px" id="sub"></div></div></div>
+  <button class="small" id="language" type="button">English</button><div class="pill glass" id="srvpill"><span class="d"></span><span>Policy Server</span></div>
+  <nav class="steps glass">
+    <button data-v="setup"><span class="n">1</span>Setup</button>
+    <button data-v="record"><span class="n">2</span>Record</button>
+    <button data-v="review"><span class="n">3</span>Review</button>
+    <button data-v="stats"><span class="n">4</span>Statistics</button>
+  </nav>
+</div></header>
+
+<main>
+<div id="connectionStatus" class="banner warn" role="status" hidden style="display:none"></div>
+<!-- 1. SETUP -->
+<section class="view" id="v-setup">
+  <div class="hero">
+    <div><div class="eyebrow">Step one · once per session</div><h1>Get the robot <em>ready</em>.</h1><p class="lead">Run the checks after switching the rig on. Everything should turn green.</p></div>
+    <button class="primary big" id="runall">Run all checks</button>
+  </div>
+  <div class="grid checks" id="checks"></div>
+  <div class="card"><h2>Station maintenance</h2><p class="mut">Uses the existing station maintenance commands. Restarting interrupts the current evaluation.</p>
+  <div class="station-tools" id="maintenance"></div><p id="maintenanceStatus" role="status"></p>
+  </div>
+  <div class="spread" style="margin-top:24px">
+    <span class="mut" id="readymsg"></span>
+    <button class="primary big" id="toRecord">Continue to recording →</button>
+  </div>
+</section>
+
+<!-- 2. RECORD -->
+<section class="view" id="v-record">
+  <div id="rec-form">
+    <div class="hero"><div><div class="eyebrow">Step two · record</div><h1>Two policies. <em>One task.</em></h1><p class="lead">Describe the task. The Router picks two policies, A and B, and the robot tries the task once with each.</p></div></div>
+    <div id="pendingBanner"></div>
+    <div class="two">
+      <div class="card">
+        <label for="instruction" style="margin-top:0">Task for the robot</label>
+        <textarea id="instruction" placeholder="e.g. Pick up the red cup and place it on the plate"></textarea>
+        <div class="row"><button type="button" class="small" id="translateTaskBtn">Translate to English</button><button type="button" class="small" id="restoreTaskTranslation" hidden>Restore original task</button></div>
+        <label for="scene">Scene / location</label>
+        <input id="scene" placeholder="e.g. beside the sofa or refrigerator">
+        <div class="row" style="gap:12px">
+          <div style="flex:1;min-width:140px"><label for="evaluator">Your name</label><select id="evaluator"><option value="">Select evaluator</option></select></div>
+          <div style="width:140px"><label for="maxsteps">Max steps</label><input id="maxsteps" type="number" min="1" step="1"></div>
+        </div>
+        <details style="margin-top:14px"><summary class="mut" style="cursor:pointer">Continue an interrupted evaluation</summary>
+          <label for="resume">Evaluation</label><select id="resume"><option value="">— start a new one —</option></select>
+        </details>
+        <button class="primary big" id="start" style="width:100%;margin-top:22px">Start evaluation</button>
+        <p class="mut" style="font-size:13px;margin:10px 0 0">You'll confirm before the robot moves. Keep the emergency stop within reach.</p>
+      </div>
+      <div>
+        <div class="live"><img id="pv" alt=""><div class="empty" id="pvEmpty"><span id="pvPlaceholder">Top camera preview</span><br><button class="small" id="pvBtn" style="margin-top:10px">Show camera</button></div>
+          <div class="overlay top"><span class="chip" id="pvCaption">Top camera</span></div></div>
+        <p class="mut" style="font-size:13px">Check the scene looks right before you start.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="rec-run" style="display:none">
+    <div class="two" style="grid-template-columns:1fr minmax(300px,380px)">
+      <div class="live" id="liveBox"><img id="lv" alt=""><div class="empty" id="lvEmpty"></div>
+        <div class="overlay top"><span class="chip" id="sideChip">Policy</span><span class="chip" id="phaseChip"></span></div>
+        <div class="overlay bot"><div class="stepnums"><span id="stepTxt">Step 0</span><span id="pctTxt"></span></div><div class="prog"><div id="progBar"></div></div></div>
+      </div>
+      <div class="card">
+        <div class="eyebrow">Task</div>
+        <div data-user-text id="runTask" style="font:500 20px/1.3 var(--serif);margin-top:4px"></div>
+        <div id="runModels" data-user-text style="margin-top:12px;overflow-wrap:anywhere"></div><div class="timeline" id="timeline"></div>
+        <div id="runMsg" class="banner info" style="display:none"></div>
+        <div id="killBox">
+          <button class="kill" id="killBtn">■ 提前结束整轮<small>停止并清理本轮 · 返回新任务填写页 <kbd>Esc</kbd></small></button>
+          <button id="doneBtn" style="width:100%;margin-top:10px">✓ 任务已完成，结束当前模型</button>
+          <p class="mut" style="font-size:12px;margin:10px 0 0">This is a software stop. In an emergency, press the physical stop button.</p>
+        </div>
+        <div id="doneBox" style="display:none"><button class="primary big" id="toReview" style="width:100%">Score this evaluation →</button></div>
+        <div id="errBox" style="display:none"><p>本轮发生错误。重开会删除这轮 A/B 录像和参考图，清空旧任务并返回新任务填写页。无需填写原因或评分。</p><button class="big" id="backForm" style="width:100%">重开一轮</button><p id="recoveryError" role="alert"></p></div>
+      </div>
+    </div>
+    <details class="log"><summary>Technical log</summary><pre id="log"></pre></details>
+  </div>
+</section>
+
+<!-- 3. REVIEW -->
+<section class="view" id="v-review">
+  <div class="revgrid">
+    <div class="card" style="padding:8px"><div class="spread" style="padding:10px 10px 6px"><h2>Evaluations</h2><button class="small ghost" id="refresh" title="Refresh">↻</button></div>
+      <div class="filters" id="filters"></div>
+      <div class="evlist" id="evlist"></div></div>
+    <div id="evdetail"><div class="card mut">Pick an evaluation on the left.</div></div>
+  </div>
+</section>
+<section class="view" id="v-stats"><div class="hero"><div><div class="eyebrow">Local workstation · Beijing time</div><h1>Daily <em>evaluations</em>.</h1>
+<p class="lead">One A/B pair counts once after score submission is confirmed. Later dataset uploads do not change this count.</p></div></div>
+<div class="card"><div class="station-tools"><label for="statsDate">Date</label><input type="date" id="statsDate" style="width:auto"><button id="statsRefresh">Refresh</button><button id="reconcile">Check pending confirmations</button></div>
+<p id="statsSummary" role="status"></p><table class="stats-table"><thead><tr><th>Date</th><th>Person</th><th>Robot</th><th>A/B pairs</th></tr></thead><tbody id="statsRows"></tbody></table>
+<p class="mut">Statistics are read-only. This page shows the current workstation. Use All robots statistics in the top bar for the combined view.</p></div></section><details class="log" id="technicalLogs"><summary>Client / Policy technical logs</summary>
+<button id="refreshServiceLogs" class="small">Refresh</button><span id="logError" role="status"></span>
+<h3>Client</h3><pre id="clientLog"></pre><h3>Policy</h3><pre id="policyLog"></pre></details></main>
+<div class="modal" id="translationDialog" role="dialog" aria-modal="true" aria-labelledby="translationTitle"><div class="card" style="max-height:85vh;overflow:auto;background:var(--bg)">
+<h2 id="translationTitle">Review English translation</h2>
+<label id="translationOriginalLabel">Original comment</label><pre id="translationOriginal" data-user-text style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+<label for="translationResult">English translation</label><textarea id="translationResult" style="min-height:140px"></textarea>
+<p>Check the translation before using it. Your original is kept in this browser tab.</p>
+<p id="translationError" role="alert"></p>
+<div class="row"><button type="button" id="translationCancel">Cancel</button><button type="button" class="primary" id="translationUse">Use translation</button></div>
+</div></div>
+<div class="modal" id="discardDialog" role="dialog" aria-modal="true" aria-labelledby="discardTitle"><div class="card">
+<h2 id="discardTitle">Discard evaluation</h2><p>Close this evaluation without submitting scores. Recording files are kept.</p>
+<label for="discardReason">Reason for discarding</label><textarea id="discardReason"></textarea>
+<p id="discardError" role="alert"></p><div class="row"><button id="discardCancel">Cancel</button><button id="discardConfirm">Confirm discard</button></div>
+</div></div>
+<div class="modal" id="submitDialog" role="dialog" aria-modal="true" aria-labelledby="submitTitle"><div class="card" style="background:var(--bg)">
+<h2 id="submitTitle">Submit to Router</h2><p id="submitSummary"></p>
+<p id="submitError" role="alert" style="white-space:pre-wrap"></p>
+<div class="row"><button type="button" id="submitCancel">Cancel</button><button type="button" class="primary" id="submitConfirm">Submit to Router</button></div>
+</div></div>
+
+<div class="modal" id="modal"><div class="card">
+  <h2 id="mTitle"></h2><p class="mut" id="mBody" style="margin:0"></p>
+  <div id="mReference" hidden></div><p id="mError" role="alert" class="bad"></p>
+  <div id="mInput" style="display:none;margin-top:14px"><input id="mText"></div>
+  <div class="acts" id="mActs"></div>
+</div></div>
+<div class="modal" id="keysModal"><div class="card">
+  <h2>AI API keys</h2>
+  <p class="mut" id="keyLocation">Leave a box empty to keep its saved key.</p><button id="keysUnlock" class="small">Unlock settings</button>
+  <fieldset id="keyInputs" disabled></fieldset>
+  <div class="acts"><button class="big" id="keysCancel">Cancel</button><button class="primary big" id="keysSave">Save and verify</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script src="/i18n.js?v=e3293afd8ff1297e"></script>
+<script src="/station.js?v=candidate-maintenance-20261113"></script>
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let ST=null, CFG={}, view='setup', evSel=null, lastPromptId=null;
+// Logical sensor names are not evidence of a Franka camera's physical mounting.
+function cameraLabel(camera, withSerial=true){
+  if(CFG.robot!=='franka')return {head_image:'Top',left_image:'Left wrist',right_image:'Right wrist'}[camera]||camera;
+  const serial=withSerial&&CFG.camera_serials?.[camera];
+  return serial?camera+' · '+serial:camera;
+}
+const CHECKS=[
+ ['gpu','GPU is free','Nothing else is using the graphics card.',[['Check','gpu'],['Free GPU','free_gpu']]],
+ ['can','Robot connection (CAN)','The cables from the computer to both arms.',[['Check','can'],['Bring CAN up','can_reset']]],
+ ['arms','Both arms respond','Every motor in the left and right arm answers. Nothing moves.',[['Check','arms']]],
+ ['cameras','Cameras','Top camera plus the two wrist cameras.',[['Capture','cameras']]],
+ ['router','Router connection','The Colosseum server that assigns policies and stores results.',[['Check','router']]],
+ ['keys','AI API keys (optional)','Only needed for GPT, Grok or Claude policies and AI-assisted feedback.',[['API keys…','__keys'],['Verify','keys']]],
+ ['server','Policy Server','Runs the policies on this computer.',[['Start','server'],['Stop','server_stop']]],
+];
+const REQUIRED=['can','arms','cameras','router','server'];
+const api=(p,b)=>fetch(stationURL(p),b===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.detail||r.statusText);return j});
+function toast(t){const e=$('#toast');e.textContent=tr(t);e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3500)}
+const ICON={ok:'✓',fail:'!',idle:'·',running:''};
+// Live updates arrive many times a second; rewrite an element only when its content changed.
+function setHTML(sel,html){const e=$(sel);if(e._html!==html){e._html=html;e.innerHTML=html}}
+
+// ---- background mood: the CSS does the colours and the fade ----
+const AMB={mood(m){if(document.body.dataset.mood!==m)document.body.dataset.mood=m},camera(){}};
+function mood(){
+  const r=ST&&ST.run, active=ST&&(ST.recording||['done','error'].includes(r.phase));
+  let m=view;
+  if(view=='record'&&active)m=r.phase=='stopping'?'stop':r.phase=='done'?'done':r.phase=='error'?'error':(r.side||'record');
+  AMB.mood(m);AMB.camera(view=='record'&&(ST&&(ST.preview||ST.recording)));
+}
+
+function show(v,autoPreview=true){view=v;document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id=='v-'+v));
+  document.querySelectorAll('.steps button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));
+  if(v=='review')loadEvals(); if(v=='stats')loadStats();
+  if(v=='record'){loadResumable();if(autoPreview&&ST&&ST.run.phase==='idle'&&!ST.recording&&!ST.preview)togglePreview(true)}else if(ST&&!ST.recording&&ST.preview)togglePreview(false);
+  mood()}
+document.querySelectorAll('.steps button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+
+// ---- setup ----
+$('#checks').innerHTML=CHECKS.map(([k,t,d,acts])=>`<div class="card check ${k=='cameras'?'wide':''}" id="c-${k}">
+  <div class="ico" id="i-${k}">·</div><div class="body"><h2>${t}</h2>
+  <div class="detail" id="d-${k}">${d}</div>
+  ${k=='cameras'?'<div class="cams" id="camgrid"></div>':''}${k=='keys'?'<div class="keyrows" id="keyrows"></div>':''}
+  <div class="acts">${acts.map(([l,a])=>`<button class="small" data-a="${a}">${l}</button>`).join('')}</div></div></div>`).join('');
+document.querySelectorAll('#checks [data-a]').forEach(b=>b.onclick=()=>b.dataset.a=='__keys'?openKeys():api('/api/check/'+b.dataset.a,{}).catch(e=>toast(e.message)));
+$('#runall').onclick=()=>api('/api/check/all',{}).catch(e=>toast(e.message));
+$('#toRecord').onclick=()=>show('record');
+
+function renderChecks(){
+  for(const [k,,desc] of CHECKS){const c=ST.checks[k];const i=$('#i-'+k);if(i.className!='ico '+c.status){i.className='ico '+c.status;i.textContent=ICON[c.status]??'·'}
+    $('#d-'+k).textContent=c.detail||desc;}
+  const thumbs=ST.thumbs.join(),ok=ST.checks.cameras.status=='ok';
+  if($('#camgrid').dataset.k!==thumbs+ok){$('#camgrid').dataset.k=thumbs+ok;
+    $('#camgrid').innerHTML=(CFG.cameras||[]).map(c=>`<div class="cam">${ST.thumbs.includes(c)?`<img src="${STATION_BASE}/api/thumb/${c}.jpg?${Date.now()}">`:'not captured'}
+      <span class="tag">${ST.thumbs.includes(c)?'<span class="tick">✓</span>':''}${esc(cameraLabel(c))}</span></div>`).join('')}
+  const kr=JSON.stringify(ST.keys||[]);
+  if($('#keyrows').dataset.k!==kr){$('#keyrows').dataset.k=kr;
+    $('#keyrows').innerHTML=(ST.keys||[]).map(k=>`<div class="keyrow ${k.ok?'ok':'bad'}"><span class="kdot">${k.ok?'✓':'!'}</span><span class="kname"><b>${esc(k.label)}</b><small>${esc(k.source||'not set')}</small></span><span class="kmsg">${esc(k.msg)}</span></div>`).join('')}
+  const missing=REQUIRED.filter(k=>ST.checks[k].status!='ok');
+  $('#readymsg').innerHTML=missing.length?`Still needed: ${missing.map(k=>CHECKS.find(c=>c[0]==k)[1]).join(', ')}`:'<span style="color:var(--ok);font-weight:600">✓ All set. You can start recording.</span>';
+  document.querySelector('.steps [data-v=setup]').classList.toggle('done',!missing.length);
+  const s=ST.checks.server,p=$('#srvpill');p.className='pill glass '+s.status;p.querySelector('span:last-child').textContent='Policy Server: '+({ok:'running',running:'busy',fail:'stopped',idle:'stopped'}[s.status]);
+  $('#start').disabled=ST.recording||ST.submission_blocked;
+  if(ST.background_export?.enabled && !ST.submission_blocked && ST.background_export.pending){
+    $('#readymsg').innerHTML+=`<br>后台导出 ${ST.background_export.pending}/${ST.background_export.limit} 轮；评分确认后可开始下一轮，校验完整后自动清理源文件。`;
+  }
+  if(ST.submission_blocked){
+    const f=ST.submission_failure;
+    $('#readymsg').innerHTML=f?`<b>上一轮 ${esc(f.evaluation_id)} 未完成</b><br>${submissionReason(f)}<br>
+      <button id="openFailedSubmission" class="small">查看失败记录</button>
+      ${f.state==='failed'&&!f.busy?'<button id="retryBlockedSubmission" class="primary small">重试导出和清理</button><button id="abandonBlockedSubmission" class="danger small">放弃本轮并删除本地数据…</button>':'正在处理，请等待 A、B 校验和 临时源文件清理完成。'}`:esc(ST.background_export?.reason||'上一轮提交未完成：等待 A、B 导出、校验和临时源文件清理完成后才能开始下一轮。');
+    if(f){$('#openFailedSubmission').onclick=()=>{evSel=f.evaluation_id;show('review')};
+      if(f.state==='failed'&&!f.busy){$('#retryBlockedSubmission').onclick=()=>retrySubmission(f.evaluation_id);$('#abandonBlockedSubmission').onclick=()=>abandonSubmission(f.evaluation_id);}}
+  }
+}
+
+function submissionReason(f){
+  return esc([f.side?`${f.side} 侧`:'',f.stage||'',f.message||f.error||(f.state==='queued'?'已排队，等待当前导出任务结束':f.state==='processing'?'正在导出、校验和清理':'处理未完成，请查看记录日志')].filter(Boolean).join('：'));
+}
+async function retrySubmission(id){
+  try{await api('/api/evals/'+id,{action:'submit',feedback:'Retry saved local submission'});toast('正在重新导出、校验和清理；不会重复提交评分。');pollBusy(id);if(evSel===id)await loadDetail(id)}catch(e){toast(e.message)}
+}
+async function abandonSubmission(id){
+  try{
+    const p=await api('/api/evals/'+id,{action:'abandon_local_plan'});
+    const message=`将永久删除本轮 ${p.sides.join('、')} 的本地采集数据、LeRobot 包及预览，共 ${p.files} 个文件，约 ${(p.bytes/1024**3).toFixed(2)} GiB。\n已提交评分不会撤回，失败和删除记录会保留。\n仅在无法恢复或决定放弃本轮时继续。请输入完整评测 ID 确认：\n${id}`;
+    if(prompt(message)!==id)return;
+    await api('/api/evals/'+id,{action:'abandon_local',confirm_evaluation_id:id,token:p.token});
+    toast('正在删除本轮本地数据，确认清理完成后解除锁定。');pollBusy(id);if(evSel===id)await loadDetail(id);
+  }catch(e){toast(e.message)}
+}
+
+function originalOpenKeys(){
+  const rows=ST&&ST.keys&&ST.keys.length?ST.keys:[{provider:'openai',label:'OpenAI · GPT'},{provider:'xai',label:'xAI · Grok'},{provider:'anthropic',label:'Anthropic · Claude'}];
+  $('#keyInputs').innerHTML=rows.map(k=>{const login=k.source=='Claude Code login';
+    return `<label for="key-${k.provider}">${esc(k.label)} ${k.source?`<span style="text-transform:none;font-weight:400">· ${login?'using the Claude Code login':'key saved'}${k.ok?' ✓':''}</span>`:''}</label>
+    <div class="row" style="flex-wrap:nowrap"><input id="key-${k.provider}" type="password" autocomplete="off" spellcheck="false" placeholder="${login?'leave empty to keep using the Claude Code login':k.source?'leave empty to keep the saved key':'paste key'}">
+    <button class="small" type="button" data-eye="${k.provider}">Show</button></div>`}).join('');
+  document.querySelectorAll('[data-eye]').forEach(b=>b.onclick=()=>{const i=$('#key-'+b.dataset.eye);i.type=i.type=='password'?'text':'password';b.textContent=i.type=='password'?'Show':'Hide'});
+  $('#keysModal').classList.add('on');
+}
+$('#keysCancel').onclick=()=>$('#keysModal').classList.remove('on');
+$('#keysSave').onclick=()=>{if($('#keyInputs').disabled)return;const body={};document.querySelectorAll('#keyInputs input').forEach(i=>{const name=i.id.slice(4);if(['claude-fable-5-2','claude-fable-5-2-droid','gpt-6.2-astra'].includes(name)){body.llm_model_api_keys={...body.llm_model_api_keys,[name]:i.value}}else{body[name]=i.value}});
+  api('/api/keys',CFG.settings_mode==='host'?{llm_providers:[...document.querySelectorAll('#keyInputs input:checked')].map(i=>i.value)}:body).then(async()=>{CFG=await api('/api/config');$('#keysModal').classList.remove('on');toast('Saved. Checking each key…')}).catch(e=>toast(e.message))};
+
+// ---- record ----
+function togglePreview(on){api('/api/preview/'+(on?'start':'stop'),{}).then(r=>{if(on&&!r.ok)toast('Camera busy, try again shortly')}).catch(()=>{})}
+$('#pvBtn').onclick=()=>togglePreview(true);
+async function loadResumable(){
+  const evs=await allEvaluations();
+  const sel=$('#resume'),cur=sel.value;
+  sel.innerHTML='<option value="">— start a new one —</option>'+evs.filter(e=>e.state=='interrupted'&&!e.recording_error).map(e=>`<option value="${e.id}">${esc(e.instruction)} · ${new Date(e.time*1000).toLocaleString()}</option>`).join('');sel.value=cur;
+  renderPending(ST?.pending??evs.filter(e=>e.managed&&!['submitted','discarded'].includes(e.state)));
+}
+function renderPending(pend){
+  $('#pendingBanner').innerHTML=pend.length?`<div class="banner warn">⚠ <div><b><span data-user-text>“${esc(pend[0].instruction)}”</span> is recorded but not submitted.</b> Submit or discard this A/B pair before starting the next one. <a href="#" id="goPend" style="color:inherit">Score it first</a></div></div>`:'';
+  if(pend.length)$('#goPend').onclick=e=>{e.preventDefault();evSel=pend[0].id;show('review')};
+}
+$('#start').onclick=async()=>{
+  const missing=REQUIRED.filter(k=>ST.checks[k].status!='ok');
+  if(missing.length&&!confirm('Some setup checks are not green yet. Start anyway?'))return;
+  const body={instruction:$('#instruction').value,scene:$('#scene').value,evaluator:$('#evaluator').value,max_steps:$('#maxsteps').value,resume:$('#resume').value};
+  if(CFG.feishu?.enabled){
+    body.feishu_device=$('#feishuDevice').value;
+    if(!body.resume&&!body.scene.trim())return toast('Scene must contain 1 to 4000 characters');
+    if(!body.resume&&!body.feishu_device)return toast('Select the original Feishu device number');
+  }
+  try{localStorage.setItem('evform:'+STATION_KEY,JSON.stringify({scene:body.scene,evaluator:body.evaluator}))}catch(e){}
+  try{await api('/api/eval/start',body)}catch(e){toast(e.message)}
+};
+const stopRun=reason=>api('/api/eval/finish',{reason,expected_eid:ST?.run.eval_id})
+  .catch(e=>toast(e instanceof TypeError?'Request interrupted; checking task status. The command will not be resent.':e.message))
+  .finally(()=>refreshState());
+$('#killBtn').onclick=()=>stopRun('stopped');
+$('#doneBtn').onclick=()=>stopRun('completed');
+addEventListener('keydown',e=>{if(e.key=='Escape'&&ST&&ST.run.phase=='running'&&!$('#modal').classList.contains('on')){e.preventDefault();stopRun('stopped')}});
+$('#toReview').onclick=()=>{evSel=ST.run.eval_id;api('/api/eval/reset',{});show('review')};
+let recoveryBusy=false;
+function blankRoundForm(id){
+  clearTaskTranslation();
+  $('#instruction').value='';$('#scene').value='';$('#resume').value='';$('#maxsteps').value=CFG.max_steps;
+  $('#scene').dispatchEvent(new Event('input'));
+  writeDraft('station-form:'+STATION_KEY,{instruction:'',scene:'',evaluator:$('#evaluator').value,maxsteps:String(CFG.max_steps)});
+  try{localStorage.setItem('evform:'+STATION_KEY,JSON.stringify({scene:'',evaluator:$('#evaluator').value}))}catch(e){}
+  if(id)clearReviewDraft(id);evSel=null;$('#evdetail').replaceChildren();$('#lv').removeAttribute('src');
+  renderRun();renderPrompt();show('record',false);
+  toast('旧轮已清理。请填写新的任务，再点击“开始评测”。');
+}
+async function restartFailed(id,button){
+  if(recoveryBusy)return;recoveryBusy=true;button.disabled=true;
+  const message=$('#recoveryError');message.textContent='';
+  try{
+    if(id){
+      button.textContent='正在重开…';
+      await api('/api/evals/'+id,{action:'restart'});
+    }else{
+      await api('/api/eval/reset',{});
+    }
+    ST=await api('/api/state');
+    blankRoundForm(id);
+  }catch(e){message.textContent=e.message;toast(e.message)}
+  finally{recoveryBusy=false;button.disabled=false;button.textContent='重开一轮'}
+}
+$('#backForm').onclick=()=>restartFailed(ST.run.eval_id,$('#backForm'));
+
+const PHASE={starting:'Starting',setup:'Waiting for you',prompt:'Waiting for you',loading:'Loading policy',running:'Running',stopping:'Stopping',homing:'Returning home',saving:'Saving',between:'Run finished',done:'Done',error:'运行出错'};
+function renderRun(){
+  const r=ST.run,active=ST.recording||['done','error'].includes(r.phase);
+  $('#rec-form').style.display=active?'none':'';$('#rec-run').style.display=active?'':'none';
+  if(!active)return;
+  if(view!='record'&&ST.recording&&r.phase=='prompt')show('record');
+  $('#runTask').textContent=r.instruction||'';
+  $('#liveBox').className='live '+(r.phase=='stopping'?'stopping':r.side||'');
+  $('#sideChip').className='chip '+(r.side||'');$('#sideChip').textContent=r.side?'Policy '+r.side:'Preparing';
+  $('#phaseChip').innerHTML=(r.phase=='running'?'<span class="dot"></span>':'')+(PHASE[r.phase]||r.phase);
+  const pct=r.max_steps?Math.min(100,r.step/r.max_steps*100):0;
+  $('#progBar').style.width=(['running','stopping','homing','saving'].includes(r.phase)?pct:0)+'%';
+  $('#stepTxt').textContent=`Step ${r.step} / ${r.max_steps||'–'}`;$('#pctTxt').textContent=r.phase=='running'?Math.round(pct)+'%':'';
+  const showFrame=['running','stopping'].includes(r.phase);
+  $('#lvEmpty').style.display=$('#lv').src&&showFrame?'none':'';
+  const idle=['error','done'].includes(r.phase);
+  setHTML('#lvEmpty',showFrame?'':`<div>${idle?'':'<div class="ico running" style="margin:0 auto 12px;width:44px;height:44px"></div>'}${esc(r.message||PHASE[r.phase]||'')}</div>`);
+  const sides=['A','B'],cur=sides.indexOf(r.side),done=r.phase=='done',err=r.phase=='error';
+  setHTML('#timeline',sides.map((s,i)=>{const st=done||i<cur||(i==cur&&r.phase=='between')?'ok':i==cur?(err?'fail':'running'):'idle';
+    return `<div class="tl ${i==cur&&!idle?'cur':''}"><div class="ico ${st}">${ICON[st]}</div><div><b>Policy ${s}</b><div class="mut" style="font-size:13px">${st=='ok'?'Recorded':st=='running'?PHASE[r.phase]:st=='fail'?'Stopped':'Waiting'}</div></div></div>`}).join('')
+    +`<div class="tl ${done?'cur':''}"><div class="ico ${done?'ok':'idle'}">${done?'✓':'·'}</div><div><b>Score both runs</b><div class="mut" style="font-size:13px">In Review</div></div></div>`);
+  const m=$('#runMsg');m.style.display=r.message?'':'none';m.className='banner '+(err||r.phase=='stopping'?'bad':done?'ok':'info');m.textContent=r.message;
+  $('#killBox').style.display=r.phase=='running'?'':'none';
+  $('#doneBox').style.display=done?'':'none';$('#errBox').style.display=err&&!ST.recording?'':'none';
+  renderModelNames();
+  const lg=$('#log'),txt=ST.log.join('\n');
+  if(lg.textContent!==txt){const stick=lg.scrollTop+lg.clientHeight>=lg.scrollHeight-20;lg.textContent=txt;if(stick)lg.scrollTop=lg.scrollHeight}
+}
+function renderPrompt(){
+  const p=ST.prompt,m=$('#modal');
+  if(!p){m.classList.remove('on');$('#mReference').replaceChildren();lastPromptId=null;return}
+  if(p.id===lastPromptId)return;lastPromptId=p.id;
+  $('#mTitle').textContent=p.title;$('#mBody').textContent=p.body;$('#mInput').style.display=p.kind=='text'?'':'none';$('#mText').value='';
+  $('#mError').textContent='';
+  const reference=ST.scene_reference,referenceBox=$('#mReference');referenceBox.hidden=true;referenceBox.replaceChildren();
+  let referencePending=0,referenceFailed=false;
+  if(p.kind==='scene'&&CFG.scene_reference_enabled){
+    if(reference&&reference.evaluation_id===ST.run.eval_id){
+      referencePending=reference.cameras.length;
+      referenceBox.hidden=false;
+      referenceBox.innerHTML='<h3>'+tr('Initial placement reference')+'</h3><p>'+tr('Restore the objects to match these photos before continuing.')+'</p><div class="scene-reference-images"></div>';
+      for(const camera of reference.cameras){
+        const figure=document.createElement('div'),label=document.createElement('div'),image=document.createElement('img');
+        label.textContent=CFG.robot==='franka'?cameraLabel(camera,false):tr(camera==='left_image'?'Left camera':'Right camera');image.alt=label.textContent;
+        image.src=stationURL('/api/scene-reference/'+encodeURIComponent(reference.evaluation_id)+'/'+camera+'.png?v='+encodeURIComponent(reference.version));
+        image.onload=()=>{referencePending--;if(!referencePending&&!referenceFailed)$('#mActs').querySelectorAll('.primary').forEach(b=>b.disabled=false)};
+        image.onerror=()=>{referenceFailed=true;$('#mError').textContent=tr('Reference image could not be loaded. Refresh before continuing.');$('#mActs').querySelectorAll('.primary').forEach(b=>b.disabled=true)};
+        figure.append(label,image);referenceBox.querySelector('.scene-reference-images').append(figure);
+      }
+    }else if(p.side==='A'){
+      $('#mBody').textContent=tr('Place the objects, then confirm. Left and right reference photos will be saved before the policy loads.');
+    }
+  }
+  const acts={scene:[['Cancel evaluation','',null],['Start Policy '+(p.side||''),'primary','']],
+    confirm:[['Cancel','','n'],['Start robot','primary','y']],
+    text:[['Cancel','',null],['OK','primary','__text']],
+    recovery:[['Skip and release power','danger','skip'],['Retry return','primary','retry']]}[p.kind];
+  $('#mActs').innerHTML=acts.map(([l,c],i)=>`<button class="${c} big" data-i="${i}">${l}</button>`).join('');
+  if(referencePending)$('#mActs').querySelectorAll('.primary').forEach(b=>b.disabled=true);
+  $('#mActs').querySelectorAll('button').forEach(b=>b.onclick=async()=>{let a=acts[b.dataset.i][2];
+    if(p.kind=='recovery'&&a=='skip'&&!confirm('Support both arms by hand first. Releasing power lets them drop. Continue?'))return;
+    if(p.kind=='scene'&&a===null&&!confirm('Cancel this evaluation? You can resume it later.'))return;
+    if(a=='__text')a=$('#mText').value;
+    $('#mActs').querySelectorAll('button').forEach(x=>x.disabled=true);$('#mError').textContent='';
+    try{await api('/api/eval/reply',{id:p.id,kind:p.kind,answer:a});if(lastPromptId===p.id)m.classList.remove('on')}
+    catch(e){if(lastPromptId===p.id){$('#mError').textContent=tr(e.message);$('#mActs').querySelectorAll('button').forEach(x=>x.disabled=false)}}
+  });
+  m.classList.add('on');if(p.kind!='recovery'&&view!='record')show('record');
+}
+
+// ---- review ----
+const LBL={abandoned_local:'本地数据已放弃（评分保留）',submission_failed:'本地提交未完成',unknown:'confirmation pending',submitting:'submitting',discarding:'discarding',review:'needs score',scored:'not submitted',submitted:'submitted',discarded:'discarded',superseded:'replaced',interrupted:'interrupted'};
+// "To review" = recorded but not yet submitted (needs a score, or scored but not sent)
+const FILTERS=[['all','All',()=>true],['todo','To review',e=>['review','scored','unknown','submitting','submission_failed'].includes(e.state)],
+  ['submitted','Submitted',e=>e.state=='submitted'],['discarded','Discarded',e=>e.state=='discarded']];
+let evFilter=(()=>{try{return localStorage.getItem('evfilter:'+STATION_KEY)||'todo'}catch(e){return 'todo'}})();
+let reviewItems=[],reviewLoad=0,reviewLimit=100,detailLoad=0,displayedDetail=null;
+async function loadEvals(){
+  const request=++reviewLoad;
+  try{
+    const all=await allEvaluations();
+    if(request!==reviewLoad)return;
+    reviewItems=all;renderEvals(true);
+  }catch(e){if(request===reviewLoad)toast(e.message)}
+}
+function clearPlayback(){
+  displayedDetail=null;
+  const videos=[...document.querySelectorAll('#evdetail video')];
+  $('#evdetail').replaceChildren();
+  for(const video of videos){video.pause();video.removeAttribute('src');video.load()}
+}
+function selectEvaluation(id,refresh=false){
+  evSel=id;
+  $('#evlist').querySelectorAll('.evitem').forEach(b=>b.classList.toggle('on',b.dataset.id===id));
+  if(id&&(refresh||displayedDetail!==id))loadDetail(id);
+  else if(!id){detailLoad++;clearPlayback()}
+}
+function renderEvals(refresh=false){
+  const all=reviewItems;
+  if(!FILTERS.some(f=>f[0]==evFilter))evFilter='all';
+  $('#filters').innerHTML=FILTERS.map(([k,l,f])=>`<button data-filter="${k}" class="${k==evFilter?'on':''}">${l}<span class="n">${all.filter(f).length}</span></button>`).join('');
+  $('#filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{evFilter=b.dataset.filter;reviewLimit=100;try{localStorage.setItem('evfilter:'+STATION_KEY,evFilter)}catch(e){};renderEvals()});
+  const evs=all.filter(FILTERS.find(f=>f[0]==evFilter)[2]);
+  if(!evs.some(e=>e.id===evSel))evSel=(evs.find(e=>e.state=='review')||evs[0])?.id||null;
+  $('#evlist').innerHTML=evs.slice(0,reviewLimit).map(e=>`<button class="evitem st-${e.state} ${e.id==evSel?'on':''}" data-id="${e.id}"><div class="t" data-user-text>${esc(e.instruction)||'<i>no instruction</i>'}</div>
+    <div class="spread"><span class="mut" style="font-size:12px">${new Date(e.time*1000).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})}</span><span class="badge">${LBL[e.state]}</span></div></button>`).join('')||`<p class="mut" style="padding:10px">${!all.length?'No evaluations yet.':evFilter=='todo'?'✓ All caught up. Nothing is waiting for a score.':'Nothing here.'}</p>`;
+  if(evs.length>reviewLimit){
+    const more=document.createElement('button');more.id='moreEvals';more.textContent=`显示更多（${Math.min(reviewLimit,evs.length)} / ${evs.length}）`;
+    more.onclick=()=>{reviewLimit+=100;renderEvals()};$('#evlist').append(more);
+  }
+  $('#evlist').querySelectorAll('.evitem').forEach(b=>b.onclick=()=>selectEvaluation(b.dataset.id));
+  selectEvaluation(evSel,refresh);
+}
+$('#refresh').onclick=loadEvals;
+let pref='', factors={};
+const FACT=[['speed','Speed'],['smoothness','Smoothness'],['safety','Safety'],['precision','Precision']];
+// A2/B2 better, A1/B1 slightly better; Safety's middle option is No eval instead of Tie
+const fopts=f=>[['A2','Better'],['A1','Slightly better'],f=='safety'?['none','No eval']:['tie','Tie'],['B1','Slightly better'],['B2','Better']];
+const B6_FIELDS=window.REVIEW_B6_FIELDS||['drops','damage','spills'];
+const B6_LABELS={drops:'掉落',damage:'损坏',spills:'洒漏'};
+const B6_OPTIONS=[['yes','是'],['no','否'],['unknown','无法判断'],['not_applicable','不适用']];
+const SCORE_STAGES=[
+  [0,0,'未形成有效尝试'],[1,24,'开始有效尝试'],[25,25,'有效尝试但关键操作失败'],
+  [26,49,'有实质进展，未到半程'],[50,50,'达到半程里程碑'],
+  [51,74,'超过半程，未到后半程里程碑'],[75,75,'达到后半程里程碑，尚未完整完成'],
+  [76,99,'后半程继续完成，尚未完整完成'],[100,100,'全部正确完成']
+];
+function stageForScore(value){
+  const score=Number(value);if(!Number.isFinite(score)||score<0||score>100)return null;
+  const band=SCORE_STAGES.find(([lo,hi])=>lo<=score&&score<=hi);
+  return band?{id:band[2],label_zh:band[2],score_0_100:score}:null;
+}
+function b6Buttons(r,dis,enabled){
+  if(!enabled)return '';
+  const values=r.b6||{};
+  return `<div class="b6-stage"><span>完成阶段</span><strong data-stage-for="${r.side}">${esc(r.stage?.label_zh||'未选择分数')}</strong></div>`+
+    `<div class="b6-grid">${B6_FIELDS.map(field=>`<div class="b6-field"><label>${B6_LABELS[field]}</label><div class="b6-buttons">${B6_OPTIONS.map(([value,label])=>`<button type="button" data-b6-side="${r.side}" data-b6-field="${field}" data-b6-value="${value}" class="${values[field]===value?'on':''}" ${dis}>${label}</button>`).join('')}</div></div>`).join('')}</div>`;
+}
+async function loadDetail(id){
+  const request=++detailLoad;
+  clearPlayback();displayedDetail=id;$('#evdetail').textContent=tr('Loading…');
+  const d=await api('/api/evals/'+id).catch(e=>{if(request===detailLoad){displayedDetail=null;toast(e.message)}});
+  if(!d||request!==detailLoad||id!==evSel)return;
+  const b6Enabled=CFG.robot==='franka';
+  if((d.recording_error||d.error_recovery)&&d.state!=='submitted'&&!d.error_recovery?.cleanup_complete){
+    $('#evdetail').innerHTML=`<div class="card"><h2>本轮评测发生错误</h2><p data-user-text>${esc(d.recording_error||'本轮故障清理未完成')}</p><p>删除这轮 A/B 录像和参考图，清空旧任务并返回新任务填写页。无需填写原因或评分。</p><button id="restartFailed" ${d.busy?'disabled':''}>重开一轮</button></div>`;
+    $('#restartFailed').onclick=()=>restartFailed(id,$('#restartFailed'));if(d.busy)pollBusy(id);return;
+  }
+  const locked=['submitted','discarded','superseded','submission_failed','abandoned_local'].includes(d.state)||d.busy, dis=locked?'disabled':'';pref=d.preference;factors={...(d.factors||{})};
+  const stopNote=s=>!s?'':s.reason=='stopped'?`<div class="banner bad review-stop" style="margin:12px 0 0">■ Stopped by the evaluator at step ${s.step}. Recorded up to that step.</div>`
+    :`<div class="banner info review-stop" style="margin:12px 0 0">✓ Ended by the evaluator as done at step ${s.step}.</div>`;
+  const side=r=>{const cameras=[...(r.cams.includes('head_image')?['head_image']:[]),...r.cams.filter(c=>c!=='head_image')];const v=c=>`<video data-side="${r.side}" src="${STATION_BASE}/video/${id}/${r.id}/${c}" muted preload="metadata" playsinline ${c==='head_image'?'class="vmain"':''}></video>`;
+    return `<div class="card side ${r.side}" data-review-panel="${r.side}" id="review-panel-${r.side}" role="tabpanel" aria-labelledby="review-tab-${r.side}"><div class="review-toolbar"><div class="review-title"><span class="chip ${r.side}" style="font-size:13px">Policy ${r.side}</span><div data-user-text style="overflow-wrap:anywhere">${esc(r.model_name||tr("Model not available"))}</div></div>
+    <div class="row" style="gap:6px"><button class="small" data-play="${r.side}">▶ Play</button><button class="small" data-pause="${r.side}">❚❚</button><button class="small" data-restart="${r.side}">⟲</button>
+    <select data-rate="${r.side}" style="width:auto;padding:5px 8px"><option>0.5</option><option selected>1</option><option>2</option><option>4</option></select></div></div>
+    ${r.recorded?`<div class="playback" data-playback="${r.side}" style="margin-top:12px"><input type="range" data-seek="${r.side}" min="0" max="0" value="0" step="0.01" disabled aria-label="Playback position"><div class="spread"><span data-time="${r.side}">0:00 / --:--</span><span data-playstate="${r.side}" role="status">Loading video</span></div></div>`:''}
+    ${stopNote(r.stop)}
+    ${r.recorded?`<div class="review-cameras" data-camera-count="${cameras.length}">${cameras.map((c,index)=>`<div class="review-camera ${index===0?'main':''}">${v(c)}<span class="camera-name">${esc(cameraLabel(c,false))}</span>${index===0?'<div class="video-buffering"><span class="buffer-spinner" aria-hidden="true"></span><span>Buffering video</span></div>':''}</div>`).join('')}</div>`:'<p class="mut">Not recorded.</p>'}
+    <div class="review-score"><label for="sc-${r.side}">How much of the task did ${r.side} complete?</label>
+    <div class="score"><input type="range" min="0" max="100" step="5" id="rg-${r.side}" value="${r.score??0}" ${dis}><input class="num" type="number" min="0" max="100" id="sc-${r.side}" value="${r.score??''}" placeholder="–" ${dis}></div>
+    <div class="mut score-ticks"><span>0 · nothing</span><span>50 · halfway</span><span>100 · fully done</span></div></div>${b6Buttons(r,dis,b6Enabled)}</div>`};
+  const banner={unknown:'<div class="banner warn">Submission confirmation is pending. Check Router status before retrying.</div>',submission_failed:`<div class="banner warn"><b>本地提交未完成，下一轮已锁定。</b><p>${submissionReason(d.local_submission||{})}</p><button id="retryLocalSubmission" class="primary" ${d.busy?'disabled':''}>重试导出和清理</button> <button id="abandonLocalSubmission" class="danger" ${d.busy?'disabled':''}>放弃本轮并删除本地数据…</button><p>若同一原因反复失败，请先处理原因，或确认放弃本轮；删除本地数据不会撤回已提交评分。</p></div>`,abandoned_local:'<div class="banner warn">本轮本地数据已按确认删除，锁定已解除；已提交评分与失败记录保留。</div>',submitting:d.background_export_enabled?`<div class="banner info">${d.local_submission?.state==='queued'?'已排队，等待当前导出完成':'后台导出、校验和清理中'}；仅跳过上传。队列最多两轮，达到上限或处理失败时禁止开始下一轮。</div>`:'<div class="banner info">正在处理 A、B 的导出、校验和临时源文件清理，完成后才能开始下一轮。</div>',submitted:d.submission_complete&&d.dataset_upload_skipped?'<div class="banner ok">✓ A、B 各九文件包已校验，临时源文件已清理；仅跳过上传。</div>':d.dataset_upload_complete?'<div class="banner ok">✓ 评分已提交，数据上传已确认完整。</div>':d.dataset_upload_skipped?'<div class="banner info">评分已提交；按配置跳过上传。请在日志中确认本地 LeRobot 包导出成功。</div>':'<div class="banner warn">评分已提交，但数据上传未全部确认。请查看提交日志；不要删除原始采集文件。</div>',discarded:'<div class="banner bad">Discarded. Nothing was published.</div>',
+    superseded:'<div class="banner">A newer evaluation replaced this one on the Router, so it can no longer be submitted.</div>',interrupted:'<div class="banner warn">This evaluation was interrupted before both runs were recorded. Continue it from Record → “Continue an interrupted evaluation”.</div>'}[d.state]||(d.busy?'<div class="banner info">Submitting scores. Dataset upload follows the station configuration.</div>':'');
+  $('#evdetail').innerHTML=`<div class="card" style="margin-bottom:16px"><div class="spread"><div class="eyebrow">Task</div><span class="badge st-${d.state}">${LBL[d.state]}</span></div>
+    <div style="font:500 24px/1.25 var(--serif);margin-top:4px" data-user-text>${esc(d.instruction)}</div><div class="mut"><span>Scene:</span> <span data-user-text>${esc(d.scene)||'–'}</span> · <span style="font-family:ui-monospace,monospace;font-size:12px">${id}</span></div>
+    ${CFG.task_difficulty_enabled?`<label for="taskDifficulty">Task difficulty (1–10)</label><input id="taskDifficulty" type="number" min="1" max="10" step="1" inputmode="numeric" aria-required="true" style="max-width:160px" value="${esc(d.task_difficulty??'')}" ${dis}><p class="mut">1 is easiest; 10 is hardest. Enter once for this task; shared by A and B.</p>`:''}</div>
+    ${banner}<div class="review-player" id="reviewPlayer"><div class="review-player-tabs" role="tablist" aria-label="Policy playback">${d.runs.map(r=>`<button type="button" role="tab" id="review-tab-${r.side}" aria-controls="review-panel-${r.side}" data-review-side="${r.side}">Policy ${r.side}</button>`).join('')}</div><div class="ab">${d.runs.map(side).join('')}</div></div>
+    <div class="card" style="margin-top:16px"><label style="margin-top:0">Which policy did better?</label>
+    <div class="seg">${[['A','A was better'],['tie','About the same'],['B','B was better']].map(([v,l])=>`<button data-pref="${v}" class="${pref==v?'on':''}" ${dis}>${l}</button>`).join('')}</div>
+    <div class="gen"><label>Overall feedback <span style="text-transform:none;font-weight:400">· Required</span></label>
+      ${locked||CFG.feedback_generation_enabled!==true?'':'<button class="small primary" id="genBtn">✨ Polish overall comment</button>'}</div>
+    ${locked?'':'<div class="row"><button type="button" class="small" id="translateBtn">Translate to English</button><button type="button" class="small" id="restoreTranslation" hidden>Restore original comment</button></div>'}
+    <textarea id="fb" aria-required="true" style="min-height:150px" placeholder="Describe how A and B performed. Required before submitting." ${dis}>${esc(d.feedback)}</textarea>
+    ${locked?'':`<div class="spread" style="margin-top:18px"><button class="ghost" id="discardBtn">Discard…</button>
+      <div class="row"><button id="saveBtn">Save draft</button><button class="primary big" id="submitBtn">Submit to Router</button></div></div>`}
+    ${d.log?`<details class="log"><summary>Router log</summary><pre>${esc(d.log)}</pre></details>`:''}</div>`;
+  const retryLocal=$('#retryLocalSubmission');
+  if(retryLocal)retryLocal.onclick=async()=>{retryLocal.disabled=true;try{await api('/api/evals/'+id,{action:'submit',feedback:d.feedback||'Retry local processing'});pollBusy(id);await loadDetail(id)}catch(e){toast(e.message);retryLocal.disabled=false}};
+  const abandonLocal=$('#abandonLocalSubmission');
+  if(abandonLocal)abandonLocal.onclick=()=>abandonSubmission(id);
+  bindPlayback();
+  bindReviewLayout(id);
+  const updateStage=side=>{const score=$('#sc-'+side)?.value,stage=stageForScore(score),target=document.querySelector(`[data-stage-for="${side}"]`);if(target)target.textContent=stage?.label_zh||'未选择分数'};
+  for(const r of d.runs){const rg=$('#rg-'+r.side),sc=$('#sc-'+r.side);if(!rg)continue;rg.oninput=()=>{sc.value=rg.value;updateStage(r.side)};sc.oninput=()=>{rg.value=sc.value;updateStage(r.side)};updateStage(r.side)}
+  document.querySelectorAll('[data-pref]').forEach(b=>b.onclick=()=>{pref=b.dataset.pref;document.querySelectorAll('[data-pref]').forEach(x=>x.classList.toggle('on',x==b))});
+  document.querySelectorAll('[data-b6-side]').forEach(b=>b.onclick=()=>{const side=b.dataset.b6Side,field=b.dataset.b6Field;document.querySelectorAll(`[data-b6-side="${side}"][data-b6-field="${field}"]`).forEach(x=>x.classList.toggle('on',x===b))});
+  const b6Payload=()=>Object.fromEntries(d.runs.map(r=>[r.side,Object.fromEntries(B6_FIELDS.map(field=>[field,document.querySelector(`[data-b6-side="${r.side}"][data-b6-field="${field}"].on`)?.dataset.b6Value||'']))]));
+  const body=action=>({action,preference:pref,feedback:$('#fb').value,...(b6Enabled?{b6:b6Payload()}:{}),
+    ...(CFG.task_difficulty_enabled?{task_difficulty:$('#taskDifficulty').value}:{}),
+    ...Object.fromEntries(d.runs.map(r=>['score_'+r.side,$('#sc-'+r.side)?.value??'']))});
+  if(locked){clearReviewDraft(id);return;}
+  bindReviewDraft(id,d);
+  bindFeedbackTranslation(id);
+  if($('#genBtn'))$('#genBtn').onclick=async()=>{
+    const b=body('save');if(!b.feedback.trim())return toast('Write an overall comment first');
+    if($('#fb').value.trim()&&!confirm('Replace the current feedback text?'))return;
+    const btn=$('#genBtn'),fb=$('#fb');btn.disabled=true;btn.textContent='Writing…';fb.classList.add('shimmer');
+    try{const r=await api(`/api/evals/${id}/generate`,b);fb.value=r.feedback;await api('/api/evals/'+id,body('save'));toast('Feedback written. Read it and edit if needed.')}
+    catch(e){toast(e.message)}finally{btn.disabled=false;btn.textContent='✨ Polish overall comment';fb.classList.remove('shimmer')}};
+  $('#saveBtn').onclick=()=>api('/api/evals/'+id,body('save')).then(r=>{clearReviewDraft(id);toast(r.msg);loadEvals()}).catch(e=>toast(e.message));
+  $('#submitBtn').onclick=()=>{const b6=b6Enabled?b6Payload():{};if(d.runs.some(r=>$('#sc-'+r.side).value==='')||!pref)return toast('Give both runs a score and choose which was better.');
+    if(b6Enabled&&d.runs.some(r=>B6_FIELDS.some(field=>!B6_OPTIONS.some(([value])=>value===b6[r.side][field]))))return toast('请选择两个策略的掉落、损坏和洒漏情况。');
+    const difficulty=$('#taskDifficulty');
+    if(difficulty&&(!difficulty.value||!difficulty.checkValidity())){difficulty.focus();return toast('Task difficulty must be an integer from 1 to 10')}
+    if(!$('#fb').value.trim()){$('#fb').focus();return toast('Overall feedback is required before submitting')}
+    openSubmit(id,body('submit'),$('#submitBtn'))};
+  $('#discardBtn').onclick=()=>openDiscard(id);
+}
+let submissionBusy=false;
+function openSubmit(id,payload,source){
+  if(submissionBusy)return;
+  const modal=$('#submitDialog'),confirmButton=$('#submitConfirm'),cancel=$('#submitCancel'),error=$('#submitError');
+  $('#submitSummary').textContent=tr(CFG.feishu?.enabled?'Submit scores and feedback to the Router, then submit to the original Feishu form with both scene photos?':'Submit to the Router? Scores and feedback are submitted now. Dataset upload follows the station configuration. Continue?');
+  error.textContent='';confirmButton.disabled=false;cancel.disabled=false;confirmButton.textContent=tr('Submit to Router');
+  const close=()=>{if(submissionBusy)return;modal.classList.remove('on');if(source.isConnected)source.focus()};
+  cancel.onclick=close;modal.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}};
+  confirmButton.onclick=async()=>{
+    if(submissionBusy)return;
+    if(evSel!==id||!source.isConnected){error.textContent='评测记录已变化，请取消并重新打开提交。';return}
+    submissionBusy=true;confirmButton.disabled=true;cancel.disabled=true;source.disabled=true;
+    confirmButton.textContent=tr('Submitting scores…');error.textContent='';
+    try{
+      const result=await api('/api/evals/'+id,payload);
+      modal.classList.remove('on');toast(result.msg||'Submitting scores…');loadEvals();pollBusy(id);
+    }catch(e){error.textContent=e.message;toast(e.message)}
+    finally{submissionBusy=false;confirmButton.disabled=false;cancel.disabled=false;source.disabled=false;confirmButton.textContent=tr('Submit to Router')}
+  };
+  modal.classList.add('on');cancel.focus();
+}
+function pollBusy(id){const t=setInterval(async()=>{const d=await api('/api/evals/'+id).catch(()=>null);if(!d||!d.busy){clearInterval(t);if(view=='review'&&evSel==id)loadEvals();if(d)toast(d.state=='submitted'?(d.submission_complete&&d.dataset_upload_skipped?'✓ A、B 导出、校验和 临时源文件清理完成；已跳过上传':d.dataset_upload_complete?'✓ 评分和数据均已提交':'评分已提交；数据上传未全部确认，请查看日志'):d.state=='abandoned_local'?'本轮本地数据已删除，锁定已解除；已提交评分保留':d.state=='submission_failed'?'本地处理失败：'+(d.local_submission?.message||d.local_submission?.error||'请查看失败记录'):d.state=='discarded'?'Discarded':'Router step finished, see the log')}},3000)}
+
+// ---- live link ----
+let lastBlob=null;
+let liveSocket=null,reconnectTimer=null,statePoll=null,liveStarted=false;
+let lastStateAt=0,lastSocketStateAt=0,socketStartedAt=0,lastPollAt=0,stateVersion=0;
+const STATE_STALE_MS=5000,STATE_POLL_MS=3000,STATE_TIMEOUT_MS=4000;
+function updateConnectionStatus(){
+  if(!liveStarted)return;
+  const now=performance.now(),fresh=lastStateAt>0&&now-lastStateAt<STATE_STALE_MS;
+  const streaming=liveSocket&&lastSocketStateAt>0&&now-lastSocketStateAt<STATE_STALE_MS;
+  const banner=$('#connectionStatus');banner.hidden=!!streaming;banner.style.display=streaming?'none':'';
+  banner.textContent=streaming?'':tr(fresh?'Live connection interrupted. Task status is current; reconnecting…':'Connection interrupted. Task status is unknown; reconnecting…');
+  if(ST?.recording&&!fresh){
+    $('#phaseChip').textContent=tr('Task status unknown');
+    const current=$('#timeline .tl.cur .mut');
+    if(current){current.textContent=tr('Task status unknown');$('#timeline')._html=null}
+  }
+}
+function acceptState(value){
+  if(!value?.run||!Array.isArray(value.pending))throw new Error('Invalid station state');
+  const prev=ST;ST=value;stateVersion++;lastStateAt=performance.now();
+  renderChecks();renderRun();renderPrompt();mood();
+  const restarted=ST.run.restarted_from,key='handled-restart:'+STATION_KEY;
+  if(restarted&&!ST.recording&&ST.run.phase==='idle'&&readDraft(key)!==restarted){
+    writeDraft(key,restarted);blankRoundForm(restarted);
+  }
+  if(!ST.preview&&!ST.recording)$('#pvEmpty').style.display='';
+  const pendingKey=JSON.stringify(ST.pending);
+  if(pendingKey!==JSON.stringify(prev?.pending))renderPending(ST.pending);
+  if(prev&&prev.recording&&!ST.recording&&view=='record')loadResumable().catch(e=>toast(e.message));
+  updateConnectionStatus();
+}
+function refreshState(){
+  if(statePoll)return statePoll;
+  lastPollAt=performance.now();
+  const version=stateVersion,controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),STATE_TIMEOUT_MS);
+  statePoll=(async()=>{
+    try{
+      const response=await fetch(stationURL('/api/state'),{signal:controller.signal,cache:'no-store'});
+      if(!response.ok)throw new Error('State request failed');
+      const value=await response.json();
+      // A delayed HTTP response must not overwrite a newer WebSocket snapshot.
+      if(version===stateVersion)acceptState(value);
+    }catch(e){updateConnectionStatus()}
+    finally{clearTimeout(timeout);statePoll=null}
+  })();
+  return statePoll;
+}
+function scheduleReconnect(){
+  if(reconnectTimer===null)reconnectTimer=setTimeout(connect,1500);
+}
+function connect(){
+  clearTimeout(reconnectTimer);reconnectTimer=null;liveStarted=true;
+  const old=liveSocket;liveSocket=null;
+  if(old){old.onmessage=null;old.onclose=null;old.onerror=null;old.close()}
+  socketStartedAt=performance.now();
+  const ws=new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}${STATION_BASE}/ws`);ws.binaryType='blob';
+  liveSocket=ws;
+  ws.onmessage=m=>{
+    if(liveSocket!==ws)return;
+    if(typeof m.data!=='string'){const u=URL.createObjectURL(m.data);const img=ST&&ST.recording?$('#lv'):$('#pv');img.src=u;
+      if(lastBlob)setTimeout((b=>()=>URL.revokeObjectURL(b))(lastBlob),1000);lastBlob=u;
+      if(img.id=='pv')$('#pvEmpty').style.display='none';return}
+    try{const value=JSON.parse(m.data);acceptState(value);lastSocketStateAt=performance.now();updateConnectionStatus()}
+    catch(e){console.error('Station state update failed',e)}
+  };
+  ws.onclose=()=>{if(liveSocket!==ws)return;liveSocket=null;lastSocketStateAt=0;updateConnectionStatus();scheduleReconnect();refreshState()};
+  updateConnectionStatus();
+}
+setInterval(()=>{
+  if(!liveStarted)return;
+  const now=performance.now();updateConnectionStatus();
+  if(!liveSocket||now-lastSocketStateAt>=STATE_STALE_MS){
+    if(now-lastPollAt>=STATE_POLL_MS)refreshState();
+    if(liveSocket&&now-socketStartedAt>=8000)connect();
+  }
+},1000);
+api('/api/config').then(c=>{CFG=c;setupStation(c);$('#sub').textContent=`${c.robot.toUpperCase()} · ${c.institution}`;
+  if(c.robot==='franka')for(const id of ['pvCaption','pvPlaceholder']){$('#'+id).textContent=cameraLabel('head_image');$('#'+id).setAttribute('data-user-text','')}
+  $('#pv').alt=cameraLabel('head_image');
+  let saved={};try{saved=JSON.parse(localStorage.getItem('evform:'+STATION_KEY)||'{}')}catch(e){}
+  $('#scene').value=c.scene_persistence_enabled?(c.scene||''):(saved.scene||c.scene||'');$('#evaluator').value=saved.evaluator||c.evaluator||'';$('#maxsteps').value=c.max_steps;bindStationFormDraft();setupSceneSaving();connect();show(['setup','record','review','stats'].includes(location.hash.slice(1))?location.hash.slice(1):'setup');});
+</script>
+</body>
+</html>
+

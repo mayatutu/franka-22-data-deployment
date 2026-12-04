@@ -1,0 +1,794 @@
+{
+  "raw_sha256": "6b30c3522f60ade75444de3cf249c8b99fa12f7112e52a6ad22a4e99b079d46e",
+  "raw_events": [
+    {
+      "event": "session",
+      "schema_version": 1,
+      "created_unix_s": 1793763365.348511,
+      "metadata": {
+        "address": "localhost:50052",
+        "max_width_m": 0.08500000089406967,
+        "hz": 60,
+        "polymetis_version": "1251_g0a01a7fa7"
+      },
+      "move_enabled": true,
+      "measurement_tool": "ruler-or-caliper",
+      "reference": "gap between actual opposing grasp surfaces, in mm",
+      "source": "existing GripperServer feedback; no direct serial access",
+      "raw_gPO_available": false,
+      "aperture_verified": false
+    },
+    {
+      "event": "command_requested",
+      "point": "open",
+      "target_width_m": 0.08500000089406967,
+      "speed_m_s": 0.02,
+      "force_driver_input": 0.1,
+      "grasp": false,
+      "operator_confirmation": "enter",
+      "unix_s": 1793763367.2267382
+    },
+    {
+      "event": "command_rpc_returned",
+      "point": "open",
+      "unix_s": 1793763367.2333245
+    },
+    {
+      "event": "measurement_before",
+      "point": "open",
+      "samples": [
+        {
+          "source_timestamp_ns": 1793763369198135000,
+          "received_unix_s": 1793763369.1988244,
+          "received_monotonic_s": 759255.002044309,
+          "width_m": 0.08500000089406967,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763369246136000,
+          "received_unix_s": 1793763369.2491474,
+          "received_monotonic_s": 759255.052367026,
+          "width_m": 0.08500000089406967,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763369294164000,
+          "received_unix_s": 1793763369.2994506,
+          "received_monotonic_s": 759255.102670549,
+          "width_m": 0.08500000089406967,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763369342166000,
+          "received_unix_s": 1793763369.3497567,
+          "received_monotonic_s": 759255.152976268,
+          "width_m": 0.08500000089406967,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763369390186000,
+          "received_unix_s": 1793763369.400074,
+          "received_monotonic_s": 759255.203293844,
+          "width_m": 0.08500000089406967,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763369438187000,
+          "received_unix_s": 1793763369.4503849,
+          "received_monotonic_s": 759255.253604632,
+          "width_m": 0.08500000089406967,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763369486213000,
+          "received_unix_s": 1793763369.5006979,
+          "received_monotonic_s": 759255.303917529,
+          "width_m": 0.08500000089406967,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763369550239000,
+          "received_unix_s": 1793763369.550994,
+          "received_monotonic_s": 759255.354213739,
+          "width_m": 0.08500000089406967,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763369598225000,
+          "received_unix_s": 1793763369.6012807,
+          "received_monotonic_s": 759255.4045006,
+          "width_m": 0.08500000089406967,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763369646255000,
+          "received_unix_s": 1793763369.651578,
+          "received_monotonic_s": 759255.454797649,
+          "width_m": 0.08500000089406967,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763369694270000,
+          "received_unix_s": 1793763369.7018924,
+          "received_monotonic_s": 759255.50511199,
+          "width_m": 0.08500000089406967,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        }
+      ]
+    },
+    {
+      "event": "measurement",
+      "point": "open",
+      "measured_mm": 85.5,
+      "software_width_m": 0.08500000089406967,
+      "target_width_m": 0.08500000089406967,
+      "measurement_started_unix_s": 1793763369.7455986,
+      "entered_unix_s": 1793763377.7353675,
+      "samples_before": [
+        {
+          "source_timestamp_ns": 1793763369198135000,
+          "received_unix_s": 1793763369.1988244,
+          "received_monotonic_s": 759255.002044309,
+          "width_m": 0.08500000089406967,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763369246136000,
+          "received_unix_s": 1793763369.2491474,
+          "received_monotonic_s": 759255.052367026,
+          "width_m": 0.08500000089406967,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763369294164000,
+          "received_unix_s": 1793763369.2994506,
+          "received_monotonic_s": 759255.102670549,
+          "width_m": 0.08500000089406967,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763369342166000,
+          "received_unix_s": 1793763369.3497567,
+          "received_monotonic_s": 759255.152976268,
+          "width_m": 0.08500000089406967,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763369390186000,
+          "received_unix_s": 1793763369.400074,
+          "received_monotonic_s": 759255.203293844,
+          "width_m": 0.08500000089406967,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763369438187000,
+          "received_unix_s": 1793763369.4503849,
+          "received_monotonic_s": 759255.253604632,
+          "width_m": 0.08500000089406967,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763369486213000,
+          "received_unix_s": 1793763369.5006979,
+          "received_monotonic_s": 759255.303917529,
+          "width_m": 0.08500000089406967,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763369550239000,
+          "received_unix_s": 1793763369.550994,
+          "received_monotonic_s": 759255.354213739,
+          "width_m": 0.08500000089406967,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763369598225000,
+          "received_unix_s": 1793763369.6012807,
+          "received_monotonic_s": 759255.4045006,
+          "width_m": 0.08500000089406967,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763369646255000,
+          "received_unix_s": 1793763369.651578,
+          "received_monotonic_s": 759255.454797649,
+          "width_m": 0.08500000089406967,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763369694270000,
+          "received_unix_s": 1793763369.7018924,
+          "received_monotonic_s": 759255.50511199,
+          "width_m": 0.08500000089406967,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        }
+      ],
+      "samples_after": [
+        {
+          "source_timestamp_ns": 1793763377727959000,
+          "received_unix_s": 1793763377.7357366,
+          "received_monotonic_s": 759263.538956506,
+          "width_m": 0.08500000089406967,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763377775954000,
+          "received_unix_s": 1793763377.7861018,
+          "received_monotonic_s": 759263.589321633,
+          "width_m": 0.08500000089406967,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763377823970000,
+          "received_unix_s": 1793763377.836429,
+          "received_monotonic_s": 759263.639648953,
+          "width_m": 0.08500000089406967,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763377871996000,
+          "received_unix_s": 1793763377.886736,
+          "received_monotonic_s": 759263.689955521,
+          "width_m": 0.08500000089406967,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763377935998000,
+          "received_unix_s": 1793763377.9370153,
+          "received_monotonic_s": 759263.740234949,
+          "width_m": 0.08500000089406967,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763377984021000,
+          "received_unix_s": 1793763377.9873137,
+          "received_monotonic_s": 759263.790533368,
+          "width_m": 0.08500000089406967,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763378032024000,
+          "received_unix_s": 1793763378.0376105,
+          "received_monotonic_s": 759263.840830255,
+          "width_m": 0.08500000089406967,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763378080027000,
+          "received_unix_s": 1793763378.0879211,
+          "received_monotonic_s": 759263.891140965,
+          "width_m": 0.08500000089406967,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763378112025000,
+          "received_unix_s": 1793763378.1381986,
+          "received_monotonic_s": 759263.941418152,
+          "width_m": 0.08500000089406967,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763378176059000,
+          "received_unix_s": 1793763378.1885211,
+          "received_monotonic_s": 759263.991740943,
+          "width_m": 0.08500000089406967,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763378224053000,
+          "received_unix_s": 1793763378.2388194,
+          "received_monotonic_s": 759264.042038998,
+          "width_m": 0.08500000089406967,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        }
+      ],
+      "aperture_verified": false
+    },
+    {
+      "event": "command_requested",
+      "point": "middle",
+      "target_width_m": 0.042500000447034836,
+      "speed_m_s": 0.02,
+      "force_driver_input": 0.1,
+      "grasp": false,
+      "operator_confirmation": "enter",
+      "unix_s": 1793763379.7887275
+    },
+    {
+      "event": "command_rpc_returned",
+      "point": "middle",
+      "unix_s": 1793763379.7960308
+    },
+    {
+      "event": "measurement_before",
+      "point": "middle",
+      "samples": [
+        {
+          "source_timestamp_ns": 1793763380848637000,
+          "received_unix_s": 1793763380.8553803,
+          "received_monotonic_s": 759266.658599923,
+          "width_m": 0.042687226086854935,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763380896625000,
+          "received_unix_s": 1793763380.9056897,
+          "received_monotonic_s": 759266.70890935,
+          "width_m": 0.042687226086854935,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763380944662000,
+          "received_unix_s": 1793763380.9559915,
+          "received_monotonic_s": 759266.759211184,
+          "width_m": 0.042687226086854935,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763380992689000,
+          "received_unix_s": 1793763381.0063229,
+          "received_monotonic_s": 759266.80954255,
+          "width_m": 0.042687226086854935,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763381040692000,
+          "received_unix_s": 1793763381.0566368,
+          "received_monotonic_s": 759266.859856544,
+          "width_m": 0.042687226086854935,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763381104694000,
+          "received_unix_s": 1793763381.1069322,
+          "received_monotonic_s": 759266.910151853,
+          "width_m": 0.042687226086854935,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763381152719000,
+          "received_unix_s": 1793763381.1572547,
+          "received_monotonic_s": 759266.96047449,
+          "width_m": 0.042687226086854935,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763381200724000,
+          "received_unix_s": 1793763381.2075515,
+          "received_monotonic_s": 759267.010771172,
+          "width_m": 0.042687226086854935,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763381232743000,
+          "received_unix_s": 1793763381.2578547,
+          "received_monotonic_s": 759267.061074491,
+          "width_m": 0.042687226086854935,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763381296750000,
+          "received_unix_s": 1793763381.308178,
+          "received_monotonic_s": 759267.111397609,
+          "width_m": 0.042687226086854935,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763381344755000,
+          "received_unix_s": 1793763381.3584838,
+          "received_monotonic_s": 759267.161703452,
+          "width_m": 0.042687226086854935,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        }
+      ]
+    },
+    {
+      "event": "measurement",
+      "point": "middle",
+      "measured_mm": 43.0,
+      "software_width_m": 0.042687226086854935,
+      "target_width_m": 0.042500000447034836,
+      "measurement_started_unix_s": 1793763381.3658578,
+      "entered_unix_s": 1793763394.6327791,
+      "samples_before": [
+        {
+          "source_timestamp_ns": 1793763380848637000,
+          "received_unix_s": 1793763380.8553803,
+          "received_monotonic_s": 759266.658599923,
+          "width_m": 0.042687226086854935,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763380896625000,
+          "received_unix_s": 1793763380.9056897,
+          "received_monotonic_s": 759266.70890935,
+          "width_m": 0.042687226086854935,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763380944662000,
+          "received_unix_s": 1793763380.9559915,
+          "received_monotonic_s": 759266.759211184,
+          "width_m": 0.042687226086854935,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763380992689000,
+          "received_unix_s": 1793763381.0063229,
+          "received_monotonic_s": 759266.80954255,
+          "width_m": 0.042687226086854935,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763381040692000,
+          "received_unix_s": 1793763381.0566368,
+          "received_monotonic_s": 759266.859856544,
+          "width_m": 0.042687226086854935,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763381104694000,
+          "received_unix_s": 1793763381.1069322,
+          "received_monotonic_s": 759266.910151853,
+          "width_m": 0.042687226086854935,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763381152719000,
+          "received_unix_s": 1793763381.1572547,
+          "received_monotonic_s": 759266.96047449,
+          "width_m": 0.042687226086854935,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763381200724000,
+          "received_unix_s": 1793763381.2075515,
+          "received_monotonic_s": 759267.010771172,
+          "width_m": 0.042687226086854935,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763381232743000,
+          "received_unix_s": 1793763381.2578547,
+          "received_monotonic_s": 759267.061074491,
+          "width_m": 0.042687226086854935,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763381296750000,
+          "received_unix_s": 1793763381.308178,
+          "received_monotonic_s": 759267.111397609,
+          "width_m": 0.042687226086854935,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763381344755000,
+          "received_unix_s": 1793763381.3584838,
+          "received_monotonic_s": 759267.161703452,
+          "width_m": 0.042687226086854935,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        }
+      ],
+      "samples_after": [
+        {
+          "source_timestamp_ns": 1793763394627603000,
+          "received_unix_s": 1793763394.6331487,
+          "received_monotonic_s": 759280.436368696,
+          "width_m": 0.042687226086854935,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763394675629000,
+          "received_unix_s": 1793763394.6835623,
+          "received_monotonic_s": 759280.486782058,
+          "width_m": 0.042687226086854935,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763394723654000,
+          "received_unix_s": 1793763394.7338982,
+          "received_monotonic_s": 759280.537118284,
+          "width_m": 0.042687226086854935,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763394771677000,
+          "received_unix_s": 1793763394.7841887,
+          "received_monotonic_s": 759280.587408547,
+          "width_m": 0.042687226086854935,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763394819679000,
+          "received_unix_s": 1793763394.8345,
+          "received_monotonic_s": 759280.637720075,
+          "width_m": 0.042687226086854935,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763394883701000,
+          "received_unix_s": 1793763394.8848157,
+          "received_monotonic_s": 759280.688035386,
+          "width_m": 0.042687226086854935,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763394931685000,
+          "received_unix_s": 1793763394.9351268,
+          "received_monotonic_s": 759280.738346556,
+          "width_m": 0.042687226086854935,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763394979733000,
+          "received_unix_s": 1793763394.9854395,
+          "received_monotonic_s": 759280.788659186,
+          "width_m": 0.042687226086854935,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763395027712000,
+          "received_unix_s": 1793763395.0357318,
+          "received_monotonic_s": 759280.838951303,
+          "width_m": 0.042687226086854935,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763395075710000,
+          "received_unix_s": 1793763395.086016,
+          "received_monotonic_s": 759280.889235782,
+          "width_m": 0.042687226086854935,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        },
+        {
+          "source_timestamp_ns": 1793763395123738000,
+          "received_unix_s": 1793763395.1363056,
+          "received_monotonic_s": 759280.939525343,
+          "width_m": 0.042687226086854935,
+          "is_moving": false,
+          "is_grasped": false,
+          "error_code": 0,
+          "prev_command_successful": false
+        }
+      ],
+      "aperture_verified": false
+    },
+    {
+      "event": "summary",
+      "status": "collected_pending_review",
+      "aperture_verified": false,
+      "measured_min_width_m": null,
+      "measured_max_width_m": 0.0855,
+      "closed_measurement_status": "not_measured_user_excluded",
+      "measured_points": [
+        "open",
+        "middle"
+      ],
+      "larger_is_more_open": true,
+      "direct_driver_error_mm": {
+        "open": 0.49999910593032837,
+        "middle": 0.3127739131450653
+      },
+      "note": "Open/middle check only; closed/minimum aperture and full-range accuracy unverified."
+    }
+  ],
+  "minimum_confirmation": {
+    "recorded_utc": "2026-11-04T03:56:32.782300+00:00",
+    "source": "explicit user statement in this conversation",
+    "source_statement": "最小实际开口就是完全闭合0",
+    "min_width_m": 0.0,
+    "min_width_provenance": "user_confirmed",
+    "closed_feedback_pair_available": false,
+    "additional_closed_measurement_required": false,
+    "related_report": "aperture-20261104T033605156637464Z.jsonl",
+    "related_report_sha256": "6b30c3522f60ade75444de3cf249c8b99fa12f7112e52a6ad22a4e99b079d46e",
+    "note": "User confirms the physical minimum. No new closed motion or paired feedback capture was performed; raw two-point evidence remains unchanged."
+  },
+  "instrument": {
+    "recorded_utc": "2026-11-04T03:50:35.602097+00:00",
+    "source": "explicit user statement in this conversation",
+    "source_statement": "游标卡尺，我觉得精度是够的",
+    "measurement_tool": "vernier_caliper",
+    "source_report": "aperture-20261104T033605156637464Z.jsonl",
+    "source_sha256": "6b30c3522f60ade75444de3cf249c8b99fa12f7112e52a6ad22a4e99b079d46e",
+    "resolution_mm": null,
+    "measurement_uncertainty_mm": null,
+    "requires_repeat_measurement_now": false,
+    "note": "User identifies the instrument; numeric resolution/uncertainty not inferred. Does not change raw evidence or establish full-range calibration."
+  }
+}

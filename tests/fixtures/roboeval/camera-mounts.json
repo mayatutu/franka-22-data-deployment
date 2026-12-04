@@ -1,0 +1,29 @@
+{
+  "head_image": {
+    "serial": "12563148",
+    "parent_frame": "panda_link8",
+    "camera_frame": "12563148_left_rectified_optical",
+    "translation_m": null,
+    "quaternion_wxyz": null,
+    "source": "awaiting_user_coordinates",
+    "status": "unavailable"
+  },
+  "left_image": {
+    "serial": "32038054",
+    "parent_frame": "panda_link0",
+    "camera_frame": "32038054_left_rectified_optical",
+    "translation_m": null,
+    "quaternion_wxyz": null,
+    "source": "awaiting_user_coordinates",
+    "status": "unavailable"
+  },
+  "right_image": {
+    "serial": "34439143",
+    "parent_frame": "panda_link0",
+    "camera_frame": "34439143_left_rectified_optical",
+    "translation_m": null,
+    "quaternion_wxyz": null,
+    "source": "awaiting_user_coordinates",
+    "status": "unavailable"
+  }
+}

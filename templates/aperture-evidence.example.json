@@ -1,0 +1,20 @@
+{
+  "device_id": "REPLACE_TARGET_GRIPPER_ID",
+  "units": "m",
+  "measured_at": "REPLACE_ACTUAL_DATE",
+  "instrument": "REPLACE_ACTUAL_INSTRUMENT",
+  "min_width_m": 0,
+  "minimum_source": "user_confirmed",
+  "max_width_m": "REPLACE_MEASURED_MAX",
+  "installed_driver_max_width_m": 0.085,
+  "paired_measurements": [
+    {
+      "actual_width_m": "REPLACE_MEASURED",
+      "native_width_m": "REPLACE_SIMULTANEOUS_READING"
+    },
+    {
+      "actual_width_m": "REPLACE_MEASURED",
+      "native_width_m": "REPLACE_SIMULTANEOUS_READING"
+    }
+  ]
+}

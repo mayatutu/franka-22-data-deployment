@@ -1,0 +1,52 @@
+{
+  "aperture_evidence": "aperture-evidence.json",
+  "camera_calibration": "camera-calibration-source.json",
+  "runtime_urdf": "runtime-panda-arm.urdf",
+  "control_limits": "control-limits.yaml",
+  "camera_serials": {
+    "head_image": "REPLACE_TARGET_SERIAL",
+    "left_image": "REPLACE_TARGET_SERIAL",
+    "right_image": "REPLACE_TARGET_SERIAL"
+  },
+  "limits_semantics": {
+    "position": "target runtime model limits",
+    "speed": "target controller limits",
+    "torque": "target model limits; not motor current"
+  },
+  "joint_position_lower_rad": [
+    "REPLACE_WITH_TARGET_VALUE",
+    "REPLACE_WITH_TARGET_VALUE",
+    "REPLACE_WITH_TARGET_VALUE",
+    "REPLACE_WITH_TARGET_VALUE",
+    "REPLACE_WITH_TARGET_VALUE",
+    "REPLACE_WITH_TARGET_VALUE",
+    "REPLACE_WITH_TARGET_VALUE"
+  ],
+  "joint_position_upper_rad": [
+    "REPLACE_WITH_TARGET_VALUE",
+    "REPLACE_WITH_TARGET_VALUE",
+    "REPLACE_WITH_TARGET_VALUE",
+    "REPLACE_WITH_TARGET_VALUE",
+    "REPLACE_WITH_TARGET_VALUE",
+    "REPLACE_WITH_TARGET_VALUE",
+    "REPLACE_WITH_TARGET_VALUE"
+  ],
+  "joint_speed_limits_rad_s": [
+    "REPLACE_WITH_TARGET_VALUE",
+    "REPLACE_WITH_TARGET_VALUE",
+    "REPLACE_WITH_TARGET_VALUE",
+    "REPLACE_WITH_TARGET_VALUE",
+    "REPLACE_WITH_TARGET_VALUE",
+    "REPLACE_WITH_TARGET_VALUE",
+    "REPLACE_WITH_TARGET_VALUE"
+  ],
+  "joint_torque_limits_nm": [
+    "REPLACE_WITH_TARGET_VALUE",
+    "REPLACE_WITH_TARGET_VALUE",
+    "REPLACE_WITH_TARGET_VALUE",
+    "REPLACE_WITH_TARGET_VALUE",
+    "REPLACE_WITH_TARGET_VALUE",
+    "REPLACE_WITH_TARGET_VALUE",
+    "REPLACE_WITH_TARGET_VALUE"
+  ]
+}

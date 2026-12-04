@@ -1,0 +1,12 @@
+{
+  "files": 54,
+  "coverage": {
+    "base": 36,
+    "already_extended_missing_base": 9,
+    "new": 9
+  },
+  "install_all_hashes_pass": true,
+  "rollback_all_hashes_pass": true,
+  "device_calls": 0,
+  "network_calls": 0
+}

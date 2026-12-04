@@ -1,0 +1,1066 @@
+{
+  "format": "franka-30hz-physical-v2",
+  "files": [
+    {
+      "path": "client/proto/colosseum.proto",
+      "base_sha256": "dcac87a06539314c17b4405898367251d79ebb434fd13390b59392b8738402de",
+      "history": [
+        {
+          "source": "operations\\mini29-backup-stage.py",
+          "source_sha256": "9edf2631888f07c643f45e7632393b6b4af5ad9ebaf14a21d4c663be187303b4",
+          "input_sha256": "dcac87a06539314c17b4405898367251d79ebb434fd13390b59392b8738402de",
+          "output_sha256": "3b646e30004c48e9f937f7c3fdf52034209dc788fbbd16bca639718faf3ccd7f",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "3b646e30004c48e9f937f7c3fdf52034209dc788fbbd16bca639718faf3ccd7f",
+      "base_available": false
+    },
+    {
+      "path": "client/src/colosseum_client/colosseum_pb2.py",
+      "base_sha256": "6d4739b74693071d12999539e00714d2ca91dfd1a021a49dc8b22149b433f1f0",
+      "history": [
+        {
+          "source": "operations\\mini29-backup-stage.py",
+          "source_sha256": "9edf2631888f07c643f45e7632393b6b4af5ad9ebaf14a21d4c663be187303b4",
+          "input_sha256": "6d4739b74693071d12999539e00714d2ca91dfd1a021a49dc8b22149b433f1f0",
+          "output_sha256": "e27eb49c6dcec922492879b33e5bb956cf1324653eee7ef3bc7556ee0d83940d",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "e27eb49c6dcec922492879b33e5bb956cf1324653eee7ef3bc7556ee0d83940d",
+      "base_available": true
+    },
+    {
+      "path": "client/src/colosseum_client/dataset_upload.py",
+      "base_sha256": "719a799047ae4b9256f6b3a830ffed2905831a58e150ff7e6cc1219de1863cac",
+      "history": [
+        {
+          "source": "operations\\mini29-backup-stage.py",
+          "source_sha256": "9edf2631888f07c643f45e7632393b6b4af5ad9ebaf14a21d4c663be187303b4",
+          "input_sha256": "719a799047ae4b9256f6b3a830ffed2905831a58e150ff7e6cc1219de1863cac",
+          "output_sha256": "3ca033ced0faf86a921592e64a55552b3ab003e27faa922edec989653045c1ab",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "3ca033ced0faf86a921592e64a55552b3ab003e27faa922edec989653045c1ab",
+      "base_available": true
+    },
+    {
+      "path": "client/src/colosseum_client/diagnostics.py",
+      "base_sha256": "7f27f71792047f515f4b3413cf602929ceb0115db7ec3e53ae8ca98e7b987c36",
+      "history": [
+        {
+          "source": "operations\\mini29-backup-stage.py",
+          "source_sha256": "9edf2631888f07c643f45e7632393b6b4af5ad9ebaf14a21d4c663be187303b4",
+          "input_sha256": "7f27f71792047f515f4b3413cf602929ceb0115db7ec3e53ae8ca98e7b987c36",
+          "output_sha256": "c043d766b5cfd66dc8e04247c9c8ae6904a6fc3c662df6e993cb6020a9d5f0c5",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "c043d766b5cfd66dc8e04247c9c8ae6904a6fc3c662df6e993cb6020a9d5f0c5",
+      "base_available": true
+    },
+    {
+      "path": "client/src/colosseum_client/evaluation.py",
+      "base_sha256": "a51c9c888086d2f51b7b6300045374ba880a096ca468c34e0c692de5740cb56c",
+      "history": [
+        {
+          "source": "operations\\mini29-backup-stage.py",
+          "source_sha256": "9edf2631888f07c643f45e7632393b6b4af5ad9ebaf14a21d4c663be187303b4",
+          "input_sha256": "a51c9c888086d2f51b7b6300045374ba880a096ca468c34e0c692de5740cb56c",
+          "output_sha256": "b4c13f27a074c77339fe2597e35dc38d02ba19b37b5e56e18de4c386515a55eb",
+          "chain_match": true
+        },
+        {
+          "source": "review\\camera512-20261127\\backup-stage.py",
+          "source_sha256": "b003bf89c7f6bb161f1abd5966660d9113c62392a5ed27a094de735d256333c3",
+          "input_sha256": "b4c13f27a074c77339fe2597e35dc38d02ba19b37b5e56e18de4c386515a55eb",
+          "output_sha256": "a3d6a789923cd17b045cbaddb65338e529759fd2c78d260a32fda7e0a055d6f4",
+          "chain_match": true
+        },
+        {
+          "source": "review\\recording-guards-20261128\\backup-stage.py",
+          "source_sha256": "9de288b19ec23e8190583d106f2a28bf5cdcb2bce2c0db54f9b07e8b3f05cca1",
+          "input_sha256": "40a2dfedbe2303afaff91ce441c664bf7300badefa5d546abbb42659c878585c",
+          "output_sha256": "772b6809dbbb3e3070559f53b59fed9a15dd18bbcb218898caec2048c2e1c63a",
+          "chain_match": false
+        },
+        {
+          "source": "review\\submission-recovery-20261128\\backup-stage.py",
+          "source_sha256": "ccedba4acf4dcaa46a31b2d55a3096b4b65cb61efbd76d684658d20585157349",
+          "input_sha256": "a3d6a789923cd17b045cbaddb65338e529759fd2c78d260a32fda7e0a055d6f4",
+          "output_sha256": "40a2dfedbe2303afaff91ce441c664bf7300badefa5d546abbb42659c878585c",
+          "chain_match": false
+        },
+        {
+          "source": "review\\submission-completion-20261128\\backup-stage.py",
+          "source_sha256": "b7481243b6789c0d6b6b9187b9f7233c5df22f68bf7e801fa8995361dff5c8c0",
+          "input_sha256": "772b6809dbbb3e3070559f53b59fed9a15dd18bbcb218898caec2048c2e1c63a",
+          "output_sha256": "94837e107ff49be11e9e701559444825e3217979e3d3a821b2d8bdf84ca95cef",
+          "chain_match": false
+        },
+        {
+          "source": "review\\video-recording-20261130\\backup-stage.py",
+          "source_sha256": "fa1f01c1caf1c8f087d64b071aae43f5efe73ede1571884ef6c204e8a23d5281",
+          "input_sha256": "94837e107ff49be11e9e701559444825e3217979e3d3a821b2d8bdf84ca95cef",
+          "output_sha256": "efdaea0118567e87e92e1e8c0f4abe1ca36b4565af9bc0c9bdbb5e198b6b1bbd",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "efdaea0118567e87e92e1e8c0f4abe1ca36b4565af9bc0c9bdbb5e198b6b1bbd",
+      "base_available": true
+    },
+    {
+      "path": "client/src/colosseum_client/franka_continuous.py",
+      "base_sha256": null,
+      "history": [
+        {
+          "source": "operations\\mini29-backup-stage.py",
+          "source_sha256": "9edf2631888f07c643f45e7632393b6b4af5ad9ebaf14a21d4c663be187303b4",
+          "input_sha256": null,
+          "output_sha256": "4c7dc7cc20eafd514bab313e102d713ae2551ea57c042d3e3f5a69533a712cd8",
+          "chain_match": true
+        },
+        {
+          "source": "review\\camera512-20261127\\backup-stage.py",
+          "source_sha256": "b003bf89c7f6bb161f1abd5966660d9113c62392a5ed27a094de735d256333c3",
+          "input_sha256": "4c7dc7cc20eafd514bab313e102d713ae2551ea57c042d3e3f5a69533a712cd8",
+          "output_sha256": "b637cf338ac9ff322e8695987fa4784533e7f68d9edc5a4afd696646385b071e",
+          "chain_match": true
+        },
+        {
+          "source": "review\\age-recovery-20261128\\backup-stage.py",
+          "source_sha256": "c504667c716a67ca2b051985feae70f95ffc84cb3ac7ee9acd0198808dca7b3d",
+          "input_sha256": "b637cf338ac9ff322e8695987fa4784533e7f68d9edc5a4afd696646385b071e",
+          "output_sha256": "bc08fab703959449907ed644708d6877d56ad6f574756ac2f38a7d8670cd3596",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "bc08fab703959449907ed644708d6877d56ad6f574756ac2f38a7d8670cd3596",
+      "base_available": false
+    },
+    {
+      "path": "client/src/colosseum_client/franka_continuous_export.py",
+      "base_sha256": null,
+      "history": [
+        {
+          "source": "operations\\mini29-backup-stage.py",
+          "source_sha256": "9edf2631888f07c643f45e7632393b6b4af5ad9ebaf14a21d4c663be187303b4",
+          "input_sha256": null,
+          "output_sha256": "522120cd35a8c3f647b29339b8caaeefb581e83ca0b0e19fa9e83337d52d60c3",
+          "chain_match": true
+        },
+        {
+          "source": "review\\camera512-20261127\\backup-stage.py",
+          "source_sha256": "b003bf89c7f6bb161f1abd5966660d9113c62392a5ed27a094de735d256333c3",
+          "input_sha256": "522120cd35a8c3f647b29339b8caaeefb581e83ca0b0e19fa9e83337d52d60c3",
+          "output_sha256": "af4d040158b216b42488ab7f870c7acd0a28f6a4425e2b7256d165edc2863d91",
+          "chain_match": true
+        },
+        {
+          "source": "review\\timestamp-cleanup-20261127\\backup-stage.py",
+          "source_sha256": "07d72c17c1f987f0dde26c36d1386d7d8930db53c9811befab9c11b9973ec202",
+          "input_sha256": "af4d040158b216b42488ab7f870c7acd0a28f6a4425e2b7256d165edc2863d91",
+          "output_sha256": "8a0211cd462ad1b5ca1e15cbc158eb49ddd59a16f687e0f8ea96f151c6476c4f",
+          "chain_match": true
+        },
+        {
+          "source": "review\\recording-guards-20261128\\backup-stage.py",
+          "source_sha256": "9de288b19ec23e8190583d106f2a28bf5cdcb2bce2c0db54f9b07e8b3f05cca1",
+          "input_sha256": "238f20c9e45343bbe2762ff91077e1531de5e025826702a25f3109c8e464f0ca",
+          "output_sha256": "4e386cb299042a5699d86b37001519d56abf6f9f4044f6fec55c50bfab276668",
+          "chain_match": false
+        },
+        {
+          "source": "review\\submission-recovery-20261128\\backup-stage.py",
+          "source_sha256": "ccedba4acf4dcaa46a31b2d55a3096b4b65cb61efbd76d684658d20585157349",
+          "input_sha256": "8a0211cd462ad1b5ca1e15cbc158eb49ddd59a16f687e0f8ea96f151c6476c4f",
+          "output_sha256": "238f20c9e45343bbe2762ff91077e1531de5e025826702a25f3109c8e464f0ca",
+          "chain_match": false
+        },
+        {
+          "source": "review\\age-recovery-20261128\\backup-stage.py",
+          "source_sha256": "c504667c716a67ca2b051985feae70f95ffc84cb3ac7ee9acd0198808dca7b3d",
+          "input_sha256": "4e386cb299042a5699d86b37001519d56abf6f9f4044f6fec55c50bfab276668",
+          "output_sha256": "2d3ba02888c192b9659f1154def621759c5cb092b747387a3516ef242b63aabc",
+          "chain_match": false
+        },
+        {
+          "source": "review\\video-recording-20261130\\backup-stage.py",
+          "source_sha256": "fa1f01c1caf1c8f087d64b071aae43f5efe73ede1571884ef6c204e8a23d5281",
+          "input_sha256": "2d3ba02888c192b9659f1154def621759c5cb092b747387a3516ef242b63aabc",
+          "output_sha256": "442b0952948450b2c6cf20d01f50a472030c4c8c0f92e67cd145d059a36137a9",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "442b0952948450b2c6cf20d01f50a472030c4c8c0f92e67cd145d059a36137a9",
+      "base_available": false
+    },
+    {
+      "path": "client/src/colosseum_client/lerobot_export.py",
+      "base_sha256": "3dc7a6de86ebf10ed381a3ccfb3ec5dc38ca0b6071247793133f1bcbf241e2d5",
+      "history": [
+        {
+          "source": "operations\\mini29-backup-stage.py",
+          "source_sha256": "9edf2631888f07c643f45e7632393b6b4af5ad9ebaf14a21d4c663be187303b4",
+          "input_sha256": "3dc7a6de86ebf10ed381a3ccfb3ec5dc38ca0b6071247793133f1bcbf241e2d5",
+          "output_sha256": "294ccdc6daa28c85d5aa870fbf8953a5e6d4e64458d5db9b9ab7357ff62c9872",
+          "chain_match": true
+        },
+        {
+          "source": "review\\video-recording-20261130\\backup-stage.py",
+          "source_sha256": "fa1f01c1caf1c8f087d64b071aae43f5efe73ede1571884ef6c204e8a23d5281",
+          "input_sha256": "294ccdc6daa28c85d5aa870fbf8953a5e6d4e64458d5db9b9ab7357ff62c9872",
+          "output_sha256": "03bfd26cea85e6fa1b7c7dfe2afc2133f8c69878da86fccac08862c8defa560b",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "03bfd26cea85e6fa1b7c7dfe2afc2133f8c69878da86fccac08862c8defa560b",
+      "base_available": true
+    },
+    {
+      "path": "client/src/colosseum_client/recording.py",
+      "base_sha256": "4ad8556b4bdedd7b1d137a00f1dc408bd34453103d3c894ec3377da091cca111",
+      "history": [
+        {
+          "source": "operations\\mini29-backup-stage.py",
+          "source_sha256": "9edf2631888f07c643f45e7632393b6b4af5ad9ebaf14a21d4c663be187303b4",
+          "input_sha256": "4ad8556b4bdedd7b1d137a00f1dc408bd34453103d3c894ec3377da091cca111",
+          "output_sha256": "5f30e7007fd14aae95f7d66046df32439eb04533d832d7dfbd7e7ee187d708a9",
+          "chain_match": true
+        },
+        {
+          "source": "review\\video-recording-20261130\\backup-stage.py",
+          "source_sha256": "fa1f01c1caf1c8f087d64b071aae43f5efe73ede1571884ef6c204e8a23d5281",
+          "input_sha256": "5f30e7007fd14aae95f7d66046df32439eb04533d832d7dfbd7e7ee187d708a9",
+          "output_sha256": "f9b2eec81f136b76de2d2f6e21c40997685dcd08784485fc8de168bb052dab12",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "f9b2eec81f136b76de2d2f6e21c40997685dcd08784485fc8de168bb052dab12",
+      "base_available": true
+    },
+    {
+      "path": "client/src/colosseum_client/roboeval.py",
+      "base_sha256": null,
+      "history": [
+        {
+          "source": "operations\\mini29-backup-stage.py",
+          "source_sha256": "9edf2631888f07c643f45e7632393b6b4af5ad9ebaf14a21d4c663be187303b4",
+          "input_sha256": null,
+          "output_sha256": "df260d2544d2f83956a3529776abf3c5f05def3bbe2fdd5f6872f6bdc884cac3",
+          "chain_match": true
+        },
+        {
+          "source": "review\\camera512-20261127\\backup-stage.py",
+          "source_sha256": "b003bf89c7f6bb161f1abd5966660d9113c62392a5ed27a094de735d256333c3",
+          "input_sha256": "df260d2544d2f83956a3529776abf3c5f05def3bbe2fdd5f6872f6bdc884cac3",
+          "output_sha256": "6b5317c2ee8bce5b336f28b464d7272249778c1bc4c8480adf33e52cec803624",
+          "chain_match": true
+        },
+        {
+          "source": "review\\recording-guards-20261128\\backup-stage.py",
+          "source_sha256": "9de288b19ec23e8190583d106f2a28bf5cdcb2bce2c0db54f9b07e8b3f05cca1",
+          "input_sha256": "6b5317c2ee8bce5b336f28b464d7272249778c1bc4c8480adf33e52cec803624",
+          "output_sha256": "baf24be5cfa8a7e0fbbe796f34e078b2ed1870ea3140aa9c8b71849f76ce6531",
+          "chain_match": true
+        },
+        {
+          "source": "review\\video-recording-20261130\\backup-stage.py",
+          "source_sha256": "fa1f01c1caf1c8f087d64b071aae43f5efe73ede1571884ef6c204e8a23d5281",
+          "input_sha256": "baf24be5cfa8a7e0fbbe796f34e078b2ed1870ea3140aa9c8b71849f76ce6531",
+          "output_sha256": "b42bb664669813f73d094788c169e64c3d35a8d35b4f67e0e38fe0434fc1776d",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "b42bb664669813f73d094788c169e64c3d35a8d35b4f67e0e38fe0434fc1776d",
+      "base_available": false
+    },
+    {
+      "path": "client/src/colosseum_client/roboeval_shared.py",
+      "base_sha256": null,
+      "history": [
+        {
+          "source": "operations\\mini29-backup-stage.py",
+          "source_sha256": "9edf2631888f07c643f45e7632393b6b4af5ad9ebaf14a21d4c663be187303b4",
+          "input_sha256": null,
+          "output_sha256": "84ef936d3f7248243eb0b60d02f55eefc0c0a2679b182807973f08ff36af9fdb",
+          "chain_match": true
+        },
+        {
+          "source": "review\\b6-ui-20261127\\backup-stage.py",
+          "source_sha256": "114b074843825b974076e8aee7e3c1529fe44a1c8515ee92ce36316011793623",
+          "input_sha256": "84ef936d3f7248243eb0b60d02f55eefc0c0a2679b182807973f08ff36af9fdb",
+          "output_sha256": "f4db0e0883efb5ca041d22dfc40e26fa584ef9a76fa210f2bc77371eb4781de4",
+          "chain_match": true
+        },
+        {
+          "source": "review\\video-recording-20261130\\backup-stage.py",
+          "source_sha256": "fa1f01c1caf1c8f087d64b071aae43f5efe73ede1571884ef6c204e8a23d5281",
+          "input_sha256": "f4db0e0883efb5ca041d22dfc40e26fa584ef9a76fa210f2bc77371eb4781de4",
+          "output_sha256": "8abecc974cee4dba3cdf8a4717c2f29b69b2b04f90ef87605e8c816ff01e7787",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "8abecc974cee4dba3cdf8a4717c2f29b69b2b04f90ef87605e8c816ff01e7787",
+      "base_available": false
+    },
+    {
+      "path": "client/src/colosseum_client/robot_config.py",
+      "base_sha256": "c6a519826094b2a43f78f9e9a537e3d28ad7f1cc38bb1dd34ae4c0e9cb4d5a1d",
+      "history": [
+        {
+          "source": "operations\\mini29-backup-stage.py",
+          "source_sha256": "9edf2631888f07c643f45e7632393b6b4af5ad9ebaf14a21d4c663be187303b4",
+          "input_sha256": "c6a519826094b2a43f78f9e9a537e3d28ad7f1cc38bb1dd34ae4c0e9cb4d5a1d",
+          "output_sha256": "d2b3b082acca8da30185ac34b04f2680fd7035cde4348e808e4f903fb968abd0",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "d2b3b082acca8da30185ac34b04f2680fd7035cde4348e808e4f903fb968abd0",
+      "base_available": true
+    },
+    {
+      "path": "client/src/colosseum_client/robot_interface.py",
+      "base_sha256": "0a2f12f1b82836bcce36b2b329e790d9b9692005dd518b122cc664cd1ad720c6",
+      "history": [
+        {
+          "source": "operations\\mini29-backup-stage.py",
+          "source_sha256": "9edf2631888f07c643f45e7632393b6b4af5ad9ebaf14a21d4c663be187303b4",
+          "input_sha256": "0a2f12f1b82836bcce36b2b329e790d9b9692005dd518b122cc664cd1ad720c6",
+          "output_sha256": "4de2566819210875985d2fc264634e57bf99d3ad025e71736036090f3f17066d",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "4de2566819210875985d2fc264634e57bf99d3ad025e71736036090f3f17066d",
+      "base_available": true
+    },
+    {
+      "path": "client/src/colosseum_client/robots/franka.py",
+      "base_sha256": "033441bf2bcb7bf75677c19840066481ccd177977d2c19b27124e8d616317b1a",
+      "history": [
+        {
+          "source": "operations\\mini29-backup-stage.py",
+          "source_sha256": "9edf2631888f07c643f45e7632393b6b4af5ad9ebaf14a21d4c663be187303b4",
+          "input_sha256": "033441bf2bcb7bf75677c19840066481ccd177977d2c19b27124e8d616317b1a",
+          "output_sha256": "43bb068ebbcb1771e6618117aefb1ed1b93d1fa517c838f680232bf539f190a2",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "43bb068ebbcb1771e6618117aefb1ed1b93d1fa517c838f680232bf539f190a2",
+      "base_available": true
+    },
+    {
+      "path": "ui/client_job.py",
+      "base_sha256": "7a3bf2758d79e0e0290bb5e3bba51fcdd0708608f6fb1c24fd0db7edb612b4a4",
+      "history": [
+        {
+          "source": "operations\\mini29-backup-stage.py",
+          "source_sha256": "9edf2631888f07c643f45e7632393b6b4af5ad9ebaf14a21d4c663be187303b4",
+          "input_sha256": "7a3bf2758d79e0e0290bb5e3bba51fcdd0708608f6fb1c24fd0db7edb612b4a4",
+          "output_sha256": "7d26a0117b06f2cf4c2786e27d6b5e6c52abc8dcaeca043676823505fb375e91",
+          "chain_match": true
+        },
+        {
+          "source": "review\\submission-completion-20261128\\backup-stage.py",
+          "source_sha256": "b7481243b6789c0d6b6b9187b9f7233c5df22f68bf7e801fa8995361dff5c8c0",
+          "input_sha256": "7d26a0117b06f2cf4c2786e27d6b5e6c52abc8dcaeca043676823505fb375e91",
+          "output_sha256": "bfac768e38d18e404e39b3c8fea076d3dbec3074b17a9ffe8ce82322d18b4c4c",
+          "chain_match": true
+        },
+        {
+          "source": "review\\age-recovery-20261128\\backup-stage.py",
+          "source_sha256": "c504667c716a67ca2b051985feae70f95ffc84cb3ac7ee9acd0198808dca7b3d",
+          "input_sha256": "bfac768e38d18e404e39b3c8fea076d3dbec3074b17a9ffe8ce82322d18b4c4c",
+          "output_sha256": "ca7a10f2a0485d251eb91cb3574d16bba2689af67b550650898221c9cd73c32b",
+          "chain_match": true
+        },
+        {
+          "source": "review\\background-export-20261130\\backup-stage.py",
+          "source_sha256": "0b73f41bd4a239403fa8eb52262b6641bd1e1c0ef1689f15ee5ebd28c22fd516",
+          "input_sha256": "ca7a10f2a0485d251eb91cb3574d16bba2689af67b550650898221c9cd73c32b",
+          "output_sha256": "49c664e86f0ded67f1df8b934a97ccdd2a92b39cee56d6c0973102222c9a0f86",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "49c664e86f0ded67f1df8b934a97ccdd2a92b39cee56d6c0973102222c9a0f86",
+      "base_available": true
+    },
+    {
+      "path": "ui/eval_gui.html",
+      "base_sha256": "cc372b2ab60918c41aab56a2d8254529291e75d77ab2b208446aee9ec64f0bf0",
+      "history": [
+        {
+          "source": "operations\\mini29-backup-stage.py",
+          "source_sha256": "9edf2631888f07c643f45e7632393b6b4af5ad9ebaf14a21d4c663be187303b4",
+          "input_sha256": "cc372b2ab60918c41aab56a2d8254529291e75d77ab2b208446aee9ec64f0bf0",
+          "output_sha256": "c9d871aa93eec1b9f952fa35c517d9ed5f783fc6370cfd177ceb5d2dcf226335",
+          "chain_match": true
+        },
+        {
+          "source": "review\\b6-ui-20261127\\backup-stage.py",
+          "source_sha256": "114b074843825b974076e8aee7e3c1529fe44a1c8515ee92ce36316011793623",
+          "input_sha256": "c9d871aa93eec1b9f952fa35c517d9ed5f783fc6370cfd177ceb5d2dcf226335",
+          "output_sha256": "ab1c958511f0e2a5f5b947677105e25d082cfeb3dd8e16d5064937d96fcace5c",
+          "chain_match": true
+        },
+        {
+          "source": "review\\recording-guards-20261128\\backup-stage.py",
+          "source_sha256": "9de288b19ec23e8190583d106f2a28bf5cdcb2bce2c0db54f9b07e8b3f05cca1",
+          "input_sha256": "ab1c958511f0e2a5f5b947677105e25d082cfeb3dd8e16d5064937d96fcace5c",
+          "output_sha256": "0b162227c82e5267708a57cd045e56e419e446f8d2ef282be023c3b3a4be4754",
+          "chain_match": true
+        },
+        {
+          "source": "review\\submission-completion-20261128\\backup-stage.py",
+          "source_sha256": "b7481243b6789c0d6b6b9187b9f7233c5df22f68bf7e801fa8995361dff5c8c0",
+          "input_sha256": "0b162227c82e5267708a57cd045e56e419e446f8d2ef282be023c3b3a4be4754",
+          "output_sha256": "b5f4381c5df300523b2a7d1045daec7d308a2b62c4e35ed548cdb7e2216fa7e2",
+          "chain_match": true
+        },
+        {
+          "source": "review\\age-recovery-20261128\\backup-stage.py",
+          "source_sha256": "c504667c716a67ca2b051985feae70f95ffc84cb3ac7ee9acd0198808dca7b3d",
+          "input_sha256": "b5f4381c5df300523b2a7d1045daec7d308a2b62c4e35ed548cdb7e2216fa7e2",
+          "output_sha256": "9b48b7257a1cb6de5bf4e1fe758e95d06abedfa7dcb46de68325089197c6c5a4",
+          "chain_match": true
+        },
+        {
+          "source": "review\\video-recording-20261130\\backup-stage.py",
+          "source_sha256": "fa1f01c1caf1c8f087d64b071aae43f5efe73ede1571884ef6c204e8a23d5281",
+          "input_sha256": "9b48b7257a1cb6de5bf4e1fe758e95d06abedfa7dcb46de68325089197c6c5a4",
+          "output_sha256": "caeb88e16b93dd415a67a17d430a4c2125a76b74889fab5886d5a3ccc1173c49",
+          "chain_match": true
+        },
+        {
+          "source": "review\\background-export-20261130\\backup-stage.py",
+          "source_sha256": "0b73f41bd4a239403fa8eb52262b6641bd1e1c0ef1689f15ee5ebd28c22fd516",
+          "input_sha256": "caeb88e16b93dd415a67a17d430a4c2125a76b74889fab5886d5a3ccc1173c49",
+          "output_sha256": "761c9c3905ff84a8a3adb2593b8a46d58e839c47fbe913ed016c8778116cc96a",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "761c9c3905ff84a8a3adb2593b8a46d58e839c47fbe913ed016c8778116cc96a",
+      "base_available": true
+    },
+    {
+      "path": "ui/station.js",
+      "base_sha256": "ca0bec5a565c2110863d4ee8fc9c7ee25f9994eeca5cc56722f96a98aa8d54e8",
+      "history": [
+        {
+          "source": "operations\\mini29-backup-stage.py",
+          "source_sha256": "9edf2631888f07c643f45e7632393b6b4af5ad9ebaf14a21d4c663be187303b4",
+          "input_sha256": "ca0bec5a565c2110863d4ee8fc9c7ee25f9994eeca5cc56722f96a98aa8d54e8",
+          "output_sha256": "c9131b113d9325cf229d217638120aa1d905eb3d89e677ceefaf4729890744c1",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "c9131b113d9325cf229d217638120aa1d905eb3d89e677ceefaf4729890744c1",
+      "base_available": true
+    },
+    {
+      "path": "ui/upstream_core.py",
+      "base_sha256": "1584cf685079f6bc16d3936aa37a409ab74be74cebe468934994a6b7c48eb697",
+      "history": [
+        {
+          "source": "operations\\mini29-backup-stage.py",
+          "source_sha256": "9edf2631888f07c643f45e7632393b6b4af5ad9ebaf14a21d4c663be187303b4",
+          "input_sha256": "1584cf685079f6bc16d3936aa37a409ab74be74cebe468934994a6b7c48eb697",
+          "output_sha256": "c26154ce45ce79b4aceb14273139aa825f7c76828b62f7586831b271aea1e52d",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "c26154ce45ce79b4aceb14273139aa825f7c76828b62f7586831b271aea1e52d",
+      "base_available": true
+    },
+    {
+      "path": "external/repos/droid-runtime-local/droid/camera_utils/camera_readers/uvc_camera.py",
+      "base_sha256": "841318f1acb7a9e55194a73bbb5d5edfedb25acd421b03d74fffd63ffbbba272",
+      "history": [
+        {
+          "source": "operations\\mini29-backup-stage.py",
+          "source_sha256": "9edf2631888f07c643f45e7632393b6b4af5ad9ebaf14a21d4c663be187303b4",
+          "input_sha256": "841318f1acb7a9e55194a73bbb5d5edfedb25acd421b03d74fffd63ffbbba272",
+          "output_sha256": "41edd5781ccf3d6d2633b3b7dc0b0347954fa93174a1249213aef1ec22f0aa92",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "41edd5781ccf3d6d2633b3b7dc0b0347954fa93174a1249213aef1ec22f0aa92",
+      "base_available": true
+    },
+    {
+      "path": "ui/runtime.py",
+      "base_sha256": "8856af33a57835289a671f4fe57b6e3caf25ed6a55656377c6d7482818d8115c",
+      "history": [
+        {
+          "source": "operations\\mini29-backup-stage.py",
+          "source_sha256": "9edf2631888f07c643f45e7632393b6b4af5ad9ebaf14a21d4c663be187303b4",
+          "input_sha256": "8856af33a57835289a671f4fe57b6e3caf25ed6a55656377c6d7482818d8115c",
+          "output_sha256": "c0ae82d5272c1c1ab30257a60f24e750f08b8959b065f287d69a77e37e30119b",
+          "chain_match": true
+        },
+        {
+          "source": "review\\recording-guards-20261128\\backup-stage.py",
+          "source_sha256": "9de288b19ec23e8190583d106f2a28bf5cdcb2bce2c0db54f9b07e8b3f05cca1",
+          "input_sha256": "c0ae82d5272c1c1ab30257a60f24e750f08b8959b065f287d69a77e37e30119b",
+          "output_sha256": "596a5145d47d2bcb4d9b500a93c7d7a5b4d5f25d3492d27e25e213dd78013e43",
+          "chain_match": true
+        },
+        {
+          "source": "review\\submission-completion-20261128\\backup-stage.py",
+          "source_sha256": "b7481243b6789c0d6b6b9187b9f7233c5df22f68bf7e801fa8995361dff5c8c0",
+          "input_sha256": "596a5145d47d2bcb4d9b500a93c7d7a5b4d5f25d3492d27e25e213dd78013e43",
+          "output_sha256": "0f1fd39ccd9df45718a8ccb0c1f696630bf59adc8a5c9b72db6c0c285dd6cd8a",
+          "chain_match": true
+        },
+        {
+          "source": "review\\age-recovery-20261128\\backup-stage.py",
+          "source_sha256": "c504667c716a67ca2b051985feae70f95ffc84cb3ac7ee9acd0198808dca7b3d",
+          "input_sha256": "0f1fd39ccd9df45718a8ccb0c1f696630bf59adc8a5c9b72db6c0c285dd6cd8a",
+          "output_sha256": "c25685ece487d5ed70ca15268454f3b4dd418e847d66cde024fc4ff078f43c6d",
+          "chain_match": true
+        },
+        {
+          "source": "review\\video-recording-20261130\\backup-stage.py",
+          "source_sha256": "fa1f01c1caf1c8f087d64b071aae43f5efe73ede1571884ef6c204e8a23d5281",
+          "input_sha256": "c25685ece487d5ed70ca15268454f3b4dd418e847d66cde024fc4ff078f43c6d",
+          "output_sha256": "a27122bc8eade84ce43c89f110e0d41b7cf93cabfd548180bf1f654b0c1b3014",
+          "chain_match": true
+        },
+        {
+          "source": "review\\playback-discovery-20261130\\backup-stage.py",
+          "source_sha256": "1bea86105a1d625eba74c9ba05f04f029da767468b831687df6ae9d7d4fbc1d0",
+          "input_sha256": "a27122bc8eade84ce43c89f110e0d41b7cf93cabfd548180bf1f654b0c1b3014",
+          "output_sha256": "ca19cc5dbf6f7ced6bba9b652d3aac672d685f23f729937c7adeec1c7ec58503",
+          "chain_match": true
+        },
+        {
+          "source": "review\\background-export-20261130\\backup-stage.py",
+          "source_sha256": "0b73f41bd4a239403fa8eb52262b6641bd1e1c0ef1689f15ee5ebd28c22fd516",
+          "input_sha256": "ca19cc5dbf6f7ced6bba9b652d3aac672d685f23f729937c7adeec1c7ec58503",
+          "output_sha256": "ad77368760cd8447db95391ce93197a9503540435f9c75a868b2abb47dc4b1a4",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "ad77368760cd8447db95391ce93197a9503540435f9c75a868b2abb47dc4b1a4",
+      "base_available": true
+    },
+    {
+      "path": "ui/stop_hooks.py",
+      "base_sha256": "2e8a20e590ea6e1574c1f59329c0a1c5014497ff515fcce474065e745976fc50",
+      "history": [
+        {
+          "source": "operations\\mini29-backup-stage.py",
+          "source_sha256": "9edf2631888f07c643f45e7632393b6b4af5ad9ebaf14a21d4c663be187303b4",
+          "input_sha256": "2e8a20e590ea6e1574c1f59329c0a1c5014497ff515fcce474065e745976fc50",
+          "output_sha256": "9859f91a171dbf1bd03c2695c92617174bb33e22441e9b37dca2490869164f55",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "9859f91a171dbf1bd03c2695c92617174bb33e22441e9b37dca2490869164f55",
+      "base_available": true
+    },
+    {
+      "path": "policy/proto/colosseum.proto",
+      "base_sha256": "9e2e67a33a092068fcd891a5801dab462044201ce56e3fd08a965966b7def44e",
+      "history": [
+        {
+          "source": "operations\\franka2-backup-stage.py",
+          "source_sha256": "102cbd94bb90d376354e7ed29d2b966333ca2a16b999a8e095647c501636948c",
+          "input_sha256": "9e2e67a33a092068fcd891a5801dab462044201ce56e3fd08a965966b7def44e",
+          "output_sha256": "3b646e30004c48e9f937f7c3fdf52034209dc788fbbd16bca639718faf3ccd7f",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "3b646e30004c48e9f937f7c3fdf52034209dc788fbbd16bca639718faf3ccd7f",
+      "base_available": false
+    },
+    {
+      "path": "policy/src/colosseum_policy_server/action_recording.py",
+      "base_sha256": null,
+      "history": [
+        {
+          "source": "operations\\franka2-backup-stage.py",
+          "source_sha256": "102cbd94bb90d376354e7ed29d2b966333ca2a16b999a8e095647c501636948c",
+          "input_sha256": null,
+          "output_sha256": "7a9614498a0dd4d821ebefd779d9a84af1130f631bc135ec3663f288c0be349a",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "7a9614498a0dd4d821ebefd779d9a84af1130f631bc135ec3663f288c0be349a",
+      "base_available": false
+    },
+    {
+      "path": "policy/src/colosseum_policy_server/backends/auto.py",
+      "base_sha256": "5fad420ee0139602283167b08e5137f334bc34cec53f242e3ed8a4ebe844a0ec",
+      "history": [
+        {
+          "source": "operations\\franka2-backup-stage.py",
+          "source_sha256": "102cbd94bb90d376354e7ed29d2b966333ca2a16b999a8e095647c501636948c",
+          "input_sha256": "5fad420ee0139602283167b08e5137f334bc34cec53f242e3ed8a4ebe844a0ec",
+          "output_sha256": "3ec4e7172396580a3c71b1249aec6e43addd4f39966e005dcd9117680ca8d3bb",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "3ec4e7172396580a3c71b1249aec6e43addd4f39966e005dcd9117680ca8d3bb",
+      "base_available": true
+    },
+    {
+      "path": "policy/src/colosseum_policy_server/backends/inspect_agent.py",
+      "base_sha256": "05a7560bdbb8f867c3e319195b9bd1f8bc9c145a8726dc53a8e3405c3c73e928",
+      "history": [
+        {
+          "source": "operations\\franka2-backup-stage.py",
+          "source_sha256": "102cbd94bb90d376354e7ed29d2b966333ca2a16b999a8e095647c501636948c",
+          "input_sha256": "05a7560bdbb8f867c3e319195b9bd1f8bc9c145a8726dc53a8e3405c3c73e928",
+          "output_sha256": "58b6e9907ce88753b12d1811559248d00a2ac05ee6f62791d6aebe9ff8641c7a",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "58b6e9907ce88753b12d1811559248d00a2ac05ee6f62791d6aebe9ff8641c7a",
+      "base_available": true
+    },
+    {
+      "path": "policy/src/colosseum_policy_server/backends/vla.py",
+      "base_sha256": "c4ec5cd5d9847a8cd91ea801bb659a1e2464573aa4facc80c40da261fa2de39f",
+      "history": [
+        {
+          "source": "operations\\franka2-backup-stage.py",
+          "source_sha256": "102cbd94bb90d376354e7ed29d2b966333ca2a16b999a8e095647c501636948c",
+          "input_sha256": "c4ec5cd5d9847a8cd91ea801bb659a1e2464573aa4facc80c40da261fa2de39f",
+          "output_sha256": "c03c06308aadf08c162ee713bc6cf93b9819a7a9252a5e698d18bdb81e3a4c7f",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "c03c06308aadf08c162ee713bc6cf93b9819a7a9252a5e698d18bdb81e3a4c7f",
+      "base_available": true
+    },
+    {
+      "path": "policy/src/colosseum_policy_server/colosseum_pb2.py",
+      "base_sha256": "6d4739b74693071d12999539e00714d2ca91dfd1a021a49dc8b22149b433f1f0",
+      "history": [
+        {
+          "source": "operations\\franka2-backup-stage.py",
+          "source_sha256": "102cbd94bb90d376354e7ed29d2b966333ca2a16b999a8e095647c501636948c",
+          "input_sha256": "6d4739b74693071d12999539e00714d2ca91dfd1a021a49dc8b22149b433f1f0",
+          "output_sha256": "e27eb49c6dcec922492879b33e5bb956cf1324653eee7ef3bc7556ee0d83940d",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "e27eb49c6dcec922492879b33e5bb956cf1324653eee7ef3bc7556ee0d83940d",
+      "base_available": true
+    },
+    {
+      "path": "policy/src/colosseum_policy_server/local_runtime.py",
+      "base_sha256": "07df09a62835848fb6ec2c49b724092857cf5bc3837a2537a57f5ab1659c6660",
+      "history": [
+        {
+          "source": "operations\\franka2-backup-stage.py",
+          "source_sha256": "102cbd94bb90d376354e7ed29d2b966333ca2a16b999a8e095647c501636948c",
+          "input_sha256": "07df09a62835848fb6ec2c49b724092857cf5bc3837a2537a57f5ab1659c6660",
+          "output_sha256": "06beca59752d850552fcd1dee6f6c5e82c0a3e3dacb8977fb3094f1e50882acd",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "06beca59752d850552fcd1dee6f6c5e82c0a3e3dacb8977fb3094f1e50882acd",
+      "base_available": true
+    },
+    {
+      "path": "policy/src/colosseum_policy_server/model_adapters/flux_3_action.py",
+      "base_sha256": "ddfdd0eb6b38daf20f1910aab15226330592aa2ba7a1d20af4a96ae2142e5b38",
+      "history": [
+        {
+          "source": "operations\\franka2-backup-stage.py",
+          "source_sha256": "102cbd94bb90d376354e7ed29d2b966333ca2a16b999a8e095647c501636948c",
+          "input_sha256": "ddfdd0eb6b38daf20f1910aab15226330592aa2ba7a1d20af4a96ae2142e5b38",
+          "output_sha256": "10059d03e24604494564a66704af5c4e551b0af0eaa859765b4f5f0910355d76",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "10059d03e24604494564a66704af5c4e551b0af0eaa859765b4f5f0910355d76",
+      "base_available": true
+    },
+    {
+      "path": "policy/src/colosseum_policy_server/model_adapters/franka_vla.py",
+      "base_sha256": "1b64ecfe06e2c0e7ac608516e6155da6225e42cf4c5eb696a078198c8aebd166",
+      "history": [
+        {
+          "source": "operations\\franka2-backup-stage.py",
+          "source_sha256": "102cbd94bb90d376354e7ed29d2b966333ca2a16b999a8e095647c501636948c",
+          "input_sha256": "1b64ecfe06e2c0e7ac608516e6155da6225e42cf4c5eb696a078198c8aebd166",
+          "output_sha256": "4ed4f3fbe82b1b80c7e7c89ab2eaf0b6651848aae0685b9835f4be4995a1a819",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "4ed4f3fbe82b1b80c7e7c89ab2eaf0b6651848aae0685b9835f4be4995a1a819",
+      "base_available": true
+    },
+    {
+      "path": "plugins/src/franka_site_adapters/lingbot.py",
+      "base_sha256": "3859b1714e505ea87fa49874e7a30abb9b06eb40faed0b4688b1112a6e4d153d",
+      "history": [
+        {
+          "source": "operations\\franka2-backup-stage.py",
+          "source_sha256": "102cbd94bb90d376354e7ed29d2b966333ca2a16b999a8e095647c501636948c",
+          "input_sha256": "3859b1714e505ea87fa49874e7a30abb9b06eb40faed0b4688b1112a6e4d153d",
+          "output_sha256": "ccf91143b24d7d19a53927412a50737411bcbb56a94d80fb17979ffaeec4a146",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "ccf91143b24d7d19a53927412a50737411bcbb56a94d80fb17979ffaeec4a146",
+      "base_available": false
+    },
+    {
+      "path": "external/runtime/lingbot-vla-v2/integration-20261001/lingbot_server.py",
+      "base_sha256": "eabae7c15aa6c080a1c0dcb1023e77d0731dc038d903a98c64e771d8aac5e2ae",
+      "history": [
+        {
+          "source": "operations\\franka2-backup-stage.py",
+          "source_sha256": "102cbd94bb90d376354e7ed29d2b966333ca2a16b999a8e095647c501636948c",
+          "input_sha256": "eabae7c15aa6c080a1c0dcb1023e77d0731dc038d903a98c64e771d8aac5e2ae",
+          "output_sha256": "6002bb0883a0fff516e3da413a2eb2dbd36e0672fa41820b2ca905cc813959b3",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "6002bb0883a0fff516e3da413a2eb2dbd36e0672fa41820b2ca905cc813959b3",
+      "base_available": true
+    },
+    {
+      "path": "external/repos/lap/third_party/openpi/src/openpi/policies/policy.py",
+      "base_sha256": "a2ac5236e23b11d0f5a840d4a8fef148d89dba921d5452ec5dfcd5a6ffa46f20",
+      "history": [
+        {
+          "source": "operations\\franka2-backup-stage.py",
+          "source_sha256": "102cbd94bb90d376354e7ed29d2b966333ca2a16b999a8e095647c501636948c",
+          "input_sha256": "a2ac5236e23b11d0f5a840d4a8fef148d89dba921d5452ec5dfcd5a6ffa46f20",
+          "output_sha256": "d34e205e99eb577f814e76dc5b83ebf3a7df80552357ceda0b64482dbff00bb3",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "d34e205e99eb577f814e76dc5b83ebf3a7df80552357ceda0b64482dbff00bb3",
+      "base_available": false
+    },
+    {
+      "path": "external/runtime/isaac-gr00t-overlay/gr00t/policy/gr00t_policy.py",
+      "base_sha256": "ad1183a3ce1ebed6cace4a9cb8c5a123e823a0760ebf46f3694639a5ad1521ec",
+      "history": [
+        {
+          "source": "operations\\franka2-backup-stage.py",
+          "source_sha256": "102cbd94bb90d376354e7ed29d2b966333ca2a16b999a8e095647c501636948c",
+          "input_sha256": "ad1183a3ce1ebed6cace4a9cb8c5a123e823a0760ebf46f3694639a5ad1521ec",
+          "output_sha256": "8c258d06fd532674e952c38fdd7dbf624ef621bde9d5f6321b2dc3b2b9aa2d2b",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "8c258d06fd532674e952c38fdd7dbf624ef621bde9d5f6321b2dc3b2b9aa2d2b",
+      "base_available": false
+    },
+    {
+      "path": "external/runtime/g05-continuous-candidate-20261008/src/g05/models/g05/inferencer.py",
+      "base_sha256": "540a70e820acc4f3fee496bbaf554deb8e55721c0c8ec38b89749577943b947a",
+      "history": [
+        {
+          "source": "operations\\franka2-backup-stage.py",
+          "source_sha256": "102cbd94bb90d376354e7ed29d2b966333ca2a16b999a8e095647c501636948c",
+          "input_sha256": "540a70e820acc4f3fee496bbaf554deb8e55721c0c8ec38b89749577943b947a",
+          "output_sha256": "540a70e820acc4f3fee496bbaf554deb8e55721c0c8ec38b89749577943b947a",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "540a70e820acc4f3fee496bbaf554deb8e55721c0c8ec38b89749577943b947a",
+      "base_available": true
+    },
+    {
+      "path": "external/repos/galaxeavla/scripts/serve_policy.py",
+      "base_sha256": "5babb67d050f2dba83c0a3b0260cca3f5c6ebc0704220b7e2efa28b1d6016dd4",
+      "history": [
+        {
+          "source": "operations\\franka2-backup-stage.py",
+          "source_sha256": "102cbd94bb90d376354e7ed29d2b966333ca2a16b999a8e095647c501636948c",
+          "input_sha256": "5babb67d050f2dba83c0a3b0260cca3f5c6ebc0704220b7e2efa28b1d6016dd4",
+          "output_sha256": "5babb67d050f2dba83c0a3b0260cca3f5c6ebc0704220b7e2efa28b1d6016dd4",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "5babb67d050f2dba83c0a3b0260cca3f5c6ebc0704220b7e2efa28b1d6016dd4",
+      "base_available": true
+    },
+    {
+      "path": "external/runtime/molmoact2-overlay/modeling_molmoact2.py",
+      "base_sha256": "3e0090b8cc045d59911c0a579815ebd17ce0423f9fdd03be887412df5c7b8b49",
+      "history": [
+        {
+          "source": "operations\\franka2-backup-stage.py",
+          "source_sha256": "102cbd94bb90d376354e7ed29d2b966333ca2a16b999a8e095647c501636948c",
+          "input_sha256": "3e0090b8cc045d59911c0a579815ebd17ce0423f9fdd03be887412df5c7b8b49",
+          "output_sha256": "c062042ce672e4ee800697f1f7a9ef08b5cb20c1fd2c42ae0cd7a1033bb8a811",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "c062042ce672e4ee800697f1f7a9ef08b5cb20c1fd2c42ae0cd7a1033bb8a811",
+      "base_available": false
+    },
+    {
+      "path": "external/runtime/molmoact2_local_server.py",
+      "base_sha256": "0428ef40166dce748513b83ba1777d30252422e4f7534ccf4111fcf68babb47c",
+      "history": [
+        {
+          "source": "operations\\franka2-backup-stage.py",
+          "source_sha256": "102cbd94bb90d376354e7ed29d2b966333ca2a16b999a8e095647c501636948c",
+          "input_sha256": "0428ef40166dce748513b83ba1777d30252422e4f7534ccf4111fcf68babb47c",
+          "output_sha256": "8e69d1c20538f296a4c6c72f8d9979da324044eb77699f1790a24a73529ab916",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "8e69d1c20538f296a4c6c72f8d9979da324044eb77699f1790a24a73529ab916",
+      "base_available": false
+    },
+    {
+      "path": "flux/src/flux_action/policy.py",
+      "base_sha256": "b5f058a45e78987e30919e5d81e831e54db4dd29b44de825d179acdae0df554b",
+      "history": [
+        {
+          "source": "operations\\franka2-backup-stage.py",
+          "source_sha256": "102cbd94bb90d376354e7ed29d2b966333ca2a16b999a8e095647c501636948c",
+          "input_sha256": "b5f058a45e78987e30919e5d81e831e54db4dd29b44de825d179acdae0df554b",
+          "output_sha256": "684bc5302c99fbddb3be392384937771e537ad453fb63daeeebe17a788b3c97e",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "684bc5302c99fbddb3be392384937771e537ad453fb63daeeebe17a788b3c97e",
+      "base_available": false
+    },
+    {
+      "path": "flux/src/flux_action/serving/robolab.py",
+      "base_sha256": "f78eed26f8e292c8aeba5abadecba2327b2862ab6e583fd237483106fc04b2c4",
+      "history": [
+        {
+          "source": "operations\\franka2-backup-stage.py",
+          "source_sha256": "102cbd94bb90d376354e7ed29d2b966333ca2a16b999a8e095647c501636948c",
+          "input_sha256": "f78eed26f8e292c8aeba5abadecba2327b2862ab6e583fd237483106fc04b2c4",
+          "output_sha256": "3d3b4abf5942e29f857355a7e82171d06bff82eab858acd1909ddd6cdebf5103",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "3d3b4abf5942e29f857355a7e82171d06bff82eab858acd1909ddd6cdebf5103",
+      "base_available": false
+    },
+    {
+      "path": "ui/task_annotations.py",
+      "base_sha256": "52abf09171caef6327724e3a16fd9ded8aa2fab2c922b83a71a4fe3acdfa8f93",
+      "history": [
+        {
+          "source": "review\\submission-recovery-20261128\\backup-stage.py",
+          "source_sha256": "ccedba4acf4dcaa46a31b2d55a3096b4b65cb61efbd76d684658d20585157349",
+          "input_sha256": "52abf09171caef6327724e3a16fd9ded8aa2fab2c922b83a71a4fe3acdfa8f93",
+          "output_sha256": "7653c0c473b21294ae5bef4d8146c89d624401557a3443cc4261948f93b77b67",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "7653c0c473b21294ae5bef4d8146c89d624401557a3443cc4261948f93b77b67",
+      "base_available": true
+    },
+    {
+      "path": "ui/submission.py",
+      "base_sha256": "ab7bdab4017f6dc36d9ed430cc3588eca7c4d2a90035c914dab8cbb9c6662722",
+      "history": [
+        {
+          "source": "review\\submission-completion-20261128\\backup-stage.py",
+          "source_sha256": "b7481243b6789c0d6b6b9187b9f7233c5df22f68bf7e801fa8995361dff5c8c0",
+          "input_sha256": "ab7bdab4017f6dc36d9ed430cc3588eca7c4d2a90035c914dab8cbb9c6662722",
+          "output_sha256": "794c9c9859aa91a2805b9b66bee9ddd277585cbdb7c98029ac1d84e3d3f4e728",
+          "chain_match": true
+        },
+        {
+          "source": "review\\age-recovery-20261128\\backup-stage.py",
+          "source_sha256": "c504667c716a67ca2b051985feae70f95ffc84cb3ac7ee9acd0198808dca7b3d",
+          "input_sha256": "794c9c9859aa91a2805b9b66bee9ddd277585cbdb7c98029ac1d84e3d3f4e728",
+          "output_sha256": "30b22aa01cdffda452a4e1d56b566e8a4f6101056483f1cb38c5be26cda120a7",
+          "chain_match": true
+        },
+        {
+          "source": "review\\video-recording-20261130\\backup-stage.py",
+          "source_sha256": "fa1f01c1caf1c8f087d64b071aae43f5efe73ede1571884ef6c204e8a23d5281",
+          "input_sha256": "30b22aa01cdffda452a4e1d56b566e8a4f6101056483f1cb38c5be26cda120a7",
+          "output_sha256": "13394a8df9388419c49ff63526cd2a4c76ba72b2e9c836e5d0df52e4c5cae845",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "13394a8df9388419c49ff63526cd2a4c76ba72b2e9c836e5d0df52e4c5cae845",
+      "base_available": true
+    },
+    {
+      "path": "ui/error_recovery.py",
+      "base_sha256": "866a222f887b94068396481d79d4de2e66c9dfb5e952c65943f106d1f9e1c98a",
+      "history": [
+        {
+          "source": "review\\age-recovery-20261128\\backup-stage.py",
+          "source_sha256": "c504667c716a67ca2b051985feae70f95ffc84cb3ac7ee9acd0198808dca7b3d",
+          "input_sha256": "866a222f887b94068396481d79d4de2e66c9dfb5e952c65943f106d1f9e1c98a",
+          "output_sha256": "b463564213f01df6410d5c96da30e50acf04addf068dc1b42295bbbf6628295e",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "b463564213f01df6410d5c96da30e50acf04addf068dc1b42295bbbf6628295e",
+      "base_available": true
+    },
+    {
+      "path": "ui/review_evals.py",
+      "base_sha256": "d5f4e0302ffef82842563f7b60eeeea5343b9eb7e1fb8843fee4134ee6ae0ec8",
+      "history": [
+        {
+          "source": "review\\video-recording-20261130\\backup-stage.py",
+          "source_sha256": "fa1f01c1caf1c8f087d64b071aae43f5efe73ede1571884ef6c204e8a23d5281",
+          "input_sha256": "d5f4e0302ffef82842563f7b60eeeea5343b9eb7e1fb8843fee4134ee6ae0ec8",
+          "output_sha256": "24db1ae732be6a7e131644656b3dcab475806baa096dc188d298a4acf864c1d1",
+          "chain_match": true
+        },
+        {
+          "source": "review\\playback-discovery-20261130\\backup-stage.py",
+          "source_sha256": "1bea86105a1d625eba74c9ba05f04f029da767468b831687df6ae9d7d4fbc1d0",
+          "input_sha256": "24db1ae732be6a7e131644656b3dcab475806baa096dc188d298a4acf864c1d1",
+          "output_sha256": "2dd66018c1963c5fd527b8ab6b8f71a554f19100f3afba33e4915c40f006d426",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "2dd66018c1963c5fd527b8ab6b8f71a554f19100f3afba33e4915c40f006d426",
+      "base_available": true
+    },
+    {
+      "path": "client/src/colosseum_client/continuous_video.py",
+      "base_sha256": null,
+      "history": [
+        {
+          "source": "review\\video-recording-20261130\\backup-stage.py",
+          "source_sha256": "fa1f01c1caf1c8f087d64b071aae43f5efe73ede1571884ef6c204e8a23d5281",
+          "input_sha256": null,
+          "output_sha256": "91ebfffcab1d49eed04d0fc9b24bf5ea8930372a19302183f28da018b69338fa",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "91ebfffcab1d49eed04d0fc9b24bf5ea8930372a19302183f28da018b69338fa",
+      "base_available": false
+    },
+    {
+      "path": "ui/background_export.py",
+      "base_sha256": null,
+      "history": [
+        {
+          "source": "review\\background-export-20261130\\backup-stage.py",
+          "source_sha256": "0b73f41bd4a239403fa8eb52262b6641bd1e1c0ef1689f15ee5ebd28c22fd516",
+          "input_sha256": null,
+          "output_sha256": "23ed7becb3abe6b1871e044b5536a11eff6213e17f552a255f848259052bec8b",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "23ed7becb3abe6b1871e044b5536a11eff6213e17f552a255f848259052bec8b",
+      "base_available": false
+    },
+    {
+      "path": "nuc/franka/robot.py",
+      "base_sha256": "25f2edf095b13f590371a4c53c8fbf0b8948d5c08b42600542a579917442ec38",
+      "history": [
+        {
+          "source": "snapshots\\legacy-operations\\nuc-backup-stage.py",
+          "source_sha256": "a69b3f6e1afc2041c0011689478199588b7b2ef9c9b67c5aa33fa41442a8f45c",
+          "input_sha256": "25f2edf095b13f590371a4c53c8fbf0b8948d5c08b42600542a579917442ec38",
+          "output_sha256": "1b6ed98b1562f6f3bcb0764fecec53f9b5a392c61ccabb87ce6b38ea7a00d2dc",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "1b6ed98b1562f6f3bcb0764fecec53f9b5a392c61ccabb87ce6b38ea7a00d2dc",
+      "base_available": true
+    },
+    {
+      "path": "nuc/fairo/polymetis/polymetis/build/polymetis_pb2.py",
+      "base_sha256": "148e92c967a9e8988fa07cd329b8b5ac320d9d5bf11617e74be3a03054d2587f",
+      "history": [
+        {
+          "source": "snapshots\\legacy-operations\\nuc-backup-stage.py",
+          "source_sha256": "a69b3f6e1afc2041c0011689478199588b7b2ef9c9b67c5aa33fa41442a8f45c",
+          "input_sha256": "148e92c967a9e8988fa07cd329b8b5ac320d9d5bf11617e74be3a03054d2587f",
+          "output_sha256": "3985bc1248ebb3b0ec2176873d7cdbc5b50108c326f930f6421e593d39fdef12",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "3985bc1248ebb3b0ec2176873d7cdbc5b50108c326f930f6421e593d39fdef12",
+      "base_available": true
+    },
+    {
+      "path": "nuc/fairo/polymetis/polymetis/protos/polymetis.proto",
+      "base_sha256": "b7416f87c13437aa916245cf42e9f972ea0668280f0090d2d5155ce469871559",
+      "history": [
+        {
+          "source": "snapshots\\legacy-operations\\nuc-backup-stage.py",
+          "source_sha256": "a69b3f6e1afc2041c0011689478199588b7b2ef9c9b67c5aa33fa41442a8f45c",
+          "input_sha256": "b7416f87c13437aa916245cf42e9f972ea0668280f0090d2d5155ce469871559",
+          "output_sha256": "ea1eee09466e74837f21c9e24af9c6be92c58026e5acb9328c16272b25ca8181",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "ea1eee09466e74837f21c9e24af9c6be92c58026e5acb9328c16272b25ca8181",
+      "base_available": true
+    },
+    {
+      "path": "nuc/fairo/polymetis/polymetis/python/polymetis/robot_client/robotiq_gripper/robotiq_gripper_client.py",
+      "base_sha256": "aa21dac064944a15fcd64f468eec4db14421a00eaf37e5cf67acdea29a36872a",
+      "history": [
+        {
+          "source": "snapshots\\legacy-operations\\nuc-backup-stage.py",
+          "source_sha256": "a69b3f6e1afc2041c0011689478199588b7b2ef9c9b67c5aa33fa41442a8f45c",
+          "input_sha256": "aa21dac064944a15fcd64f468eec4db14421a00eaf37e5cf67acdea29a36872a",
+          "output_sha256": "bdcf57de80497a1691dc1c12b47f86e8af9fbe1841ca2b3ec025a8507c9d02bc",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "bdcf57de80497a1691dc1c12b47f86e8af9fbe1841ca2b3ec025a8507c9d02bc",
+      "base_available": true
+    },
+    {
+      "path": "nuc/fairo/polymetis/polymetis/python/polymetis/robot_client/robotiq_gripper/third_party/robotiq_2finger_grippers/robotiq_2f_gripper.py",
+      "base_sha256": "a56b5e1aad9bc7935b89cebedc4f86648ea011dae1bf100c849d3d9cc01178dd",
+      "history": [
+        {
+          "source": "snapshots\\legacy-operations\\nuc-backup-stage.py",
+          "source_sha256": "a69b3f6e1afc2041c0011689478199588b7b2ef9c9b67c5aa33fa41442a8f45c",
+          "input_sha256": "a56b5e1aad9bc7935b89cebedc4f86648ea011dae1bf100c849d3d9cc01178dd",
+          "output_sha256": "a4b8cd10c2d44040f722070405ffbaa25a74b3a6e48056259fa50cca4d447f35",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "a4b8cd10c2d44040f722070405ffbaa25a74b3a6e48056259fa50cca4d447f35",
+      "base_available": true
+    },
+    {
+      "path": "nuc/fairo/polymetis/polymetis/src/clients/franka_panda_client/franka_panda_client.cpp",
+      "base_sha256": "94c3b2a439167eb1ac41795e88ddf642939c842c39eef27983bd29f6f7d39635",
+      "history": [
+        {
+          "source": "snapshots\\legacy-operations\\nuc-backup-stage.py",
+          "source_sha256": "a69b3f6e1afc2041c0011689478199588b7b2ef9c9b67c5aa33fa41442a8f45c",
+          "input_sha256": "94c3b2a439167eb1ac41795e88ddf642939c842c39eef27983bd29f6f7d39635",
+          "output_sha256": "317c879bb04cdc3ff63dee35d0124864229a61088936c1770f8e2a06812a8ad9",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "317c879bb04cdc3ff63dee35d0124864229a61088936c1770f8e2a06812a8ad9",
+      "base_available": true
+    },
+    {
+      "path": "nuc/fairo/polymetis/polymetis/src/clients/franka_panda_client/roboeval_diagnostics.hpp",
+      "base_sha256": null,
+      "history": [
+        {
+          "source": "snapshots\\legacy-operations\\nuc-backup-stage.py",
+          "source_sha256": "a69b3f6e1afc2041c0011689478199588b7b2ef9c9b67c5aa33fa41442a8f45c",
+          "input_sha256": null,
+          "output_sha256": "a66743d3eadf755eb87b6a9f85b075eb597a1f76778755624375f9bd4194d638",
+          "chain_match": true
+        }
+      ],
+      "frozen_sha256": "a66743d3eadf755eb87b6a9f85b075eb597a1f76778755624375f9bd4194d638",
+      "base_available": false
+    }
+  ]
+}
