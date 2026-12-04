@@ -1,6 +1,6 @@
 # 另一台已有 Client/Policy 的 Franka：22 项数据升级教程
 
-版本：`franka22-continuous-portable-v1`，2026-12-04。
+版本：`franka22-continuous-portable-v1.0.1`，2026-12-04。
 
 本包提供冻结源码、目标文件映射、三方合并、标定资源生成、备份安装、回滚、NUC 隔离构建和本地回归测试。适用 **已有正常 RoboColosseum Client/Policy、FR3、当前 0.085m 标称映射的 Robotiq、三路既有 UVC/ZED 校正链**。它升级数据功能，保留目标模型、凭据、控制参数和已有数据。
 
@@ -16,7 +16,7 @@ cd franka-22-data-deployment
 RELEASE="$(pwd)"
 ```
 
-也可以从 [v1.0.0 Release](https://github.com/mayatutu/franka-22-data-deployment/releases/tag/v1.0.0) 下载已验证的 ZIP 和 `.sha256` 文件，无需安装 Git。ZIP 保持本地独立验收时的原始字节。
+也可以从 [v1.0.1 Release](https://github.com/mayatutu/franka-22-data-deployment/releases/tag/v1.0.1) 下载已验证的 ZIP 和 `.sha256` 文件，下载不需要 Git；执行三方合并时仍需本机 Git。仓库通过 `.gitattributes` 保留校验字节，Windows 克隆也不转换换行。
 
 **安装前请完整阅读下文。仓库公开不代表已对你的设备完成实体部署或验收。**
 
@@ -75,13 +75,22 @@ lerobot/
 ```bash
 RELEASE="$(pwd)"  # 在本仓库根目录，或已解压发布包根目录执行
 cd "$RELEASE"
-sha256sum -c SHA256SUMS
+python3 verify_bundle.py  # 等价于 Linux sha256sum -c SHA256SUMS
 python3 portable.py verify
 WORK="$(mktemp -d "$HOME/franka22-upgrade.XXXXXX")"
 chmod 700 "$WORK"
 ```
 
-通过条件：全包校验通过，`verify` 返回 54 个 payload 文件。`SHA256SUMS` 也保护工具、模板和测试，不能只校验 payload。
+通过条件：全包校验通过，`verify` 返回 56 个 payload 文件。`SHA256SUMS` 也保护工具、模板和测试，不能只校验 payload。
+
+先为本机建立变量文件；不同主机分别执行，不共用 WORK：
+
+```bash
+cp "$RELEASE/templates/target.env.example" "$WORK/target.env"
+chmod 600 "$WORK/target.env"
+# 用编辑器填写下表中属于本机的变量，然后加载；不要原样使用空值。
+source "$WORK/target.env"
+```
 
 从正在使用的服务配置中填写实际值，不照抄原站点路径：
 
@@ -100,17 +109,30 @@ chmod 700 "$WORK"
 在 Client 与 Policy 各自解释器中检查相关基础依赖：
 
 ```bash
-"$CLIENT_PYTHON" "$RELEASE/check_environment.py" --role client
+"$CLIENT_PYTHON" "$RELEASE/check_environment.py" --role client --tests
 "$POLICY_PYTHON" "$RELEASE/check_environment.py" --role policy
 ```
 
-Client 需 Python≥3.10、numpy、PyArrow、Pillow、protobuf、PyYAML、httpx、websockets，以及 git、ffmpeg/ffprobe。脚本输出逐项兼容性。Policy 检查共享基础依赖，不替代已有模型 SDK 环境检查。测试还使用 pytest、pytest-asyncio；本包不自动安装依赖。缺依赖时在独立候选环境按目标项目锁定版本准备，不能对运行环境执行无差别升级。
+Client 需 Python≥3.10、numpy、PyArrow、Pillow、protobuf、PyYAML、httpx、websockets，以及 git、ffmpeg/ffprobe。脚本输出逐项兼容性。Policy 检查共享基础依赖，不替代已有模型 SDK 环境检查。测试使用 pytest 9（版本范围见 `requirements-test.txt`），不需要 pytest-asyncio。检查器还验证 FFmpeg 的 libx264 编码器。DROID 沿用目标已有的 OpenCV (`cv2`)、gym、zerorpc 等依赖；UI 沿用其原有环境。
+
+缺依赖时先按目标项目锁定文件在独立候选环境准备 Client，再将 `CLIENT_PYTHON` 指向候选解释器。经现场允许下载后，可在**候选环境**执行 `"$CLIENT_PYTHON" -m pip install -r "$RELEASE/requirements-test.txt"` 添加测试工具，重新运行环境检查；不对运行环境无差别升级。仓库不携带 Python/FFmpeg/模型权重，这些来自目标已有环境。
+
+可先用 Python≥3.10 和 Git 跑纯标准库演练：
+
+```bash
+python3 "$RELEASE/first_install_smoke.py" --report "$WORK/first-install-smoke.json"
+```
+
+它仅创建临时模拟目标，使用随仓库的旧基线、新文件及已扩展协议，执行公开 CLI 的映射、56 文件计划、目标测试组装、附加资源、安装及全哈希回滚；不会操作你的真实目录/服务。缺旧字节的 9 个文件用已扩展目标模拟，不代表任意旧版本都能自动合并。
 
 ## 3. 为目标程序生成安装方案，暂不改运行文件
 
-在 Client 主机生成映射：
+在 Client 主机先阻止空变量，再生成映射：
 
 ```bash
+: "${CLIENT_ROOT:?填写 Client 根目录}" "${CLIENT_PYTHON:?填写 Client 解释器}"
+: "${UI_ROOT:?填写 UI 源码目录}" "${DROID_PACKAGE:?填写 droid 包目录}"
+: "${ROBOT_CONFIG:?填写 robot.yaml}" "${SITE_ASSETS:?填写新资源最终目录}"
 python3 "$RELEASE/portable.py" map-template --groups client,ui,droid \
   --root "client=$CLIENT_ROOT" --root "ui=$UI_ROOT" --root "droid=$DROID_PACKAGE" \
   --out "$WORK/client-map.json"
@@ -120,6 +142,7 @@ python3 "$RELEASE/portable.py" plan --map "$WORK/client-map.json" --out "$WORK/c
 在 Policy 主机生成自己的 WORK 和映射：
 
 ```bash
+: "${POLICY_ROOT:?填写 Policy 根目录}" "${POLICY_PYTHON:?填写 Policy 解释器}"
 python3 "$RELEASE/portable.py" map-template --groups policy \
   --root "policy=$POLICY_ROOT" --out "$WORK/policy-map.json"
 python3 "$RELEASE/portable.py" plan --map "$WORK/policy-map.json" --out "$WORK/policy-plan"
@@ -142,7 +165,7 @@ client-plan/
 
 ### 遇到 conflict 怎么完成
 
-36 个文件具有可供三方合并的旧基线，9 个是新增文件；另外 9 个历史文件缺少完整旧字节。后者在目标精确匹配已知 before/after 哈希时可直接准备，否则必须人工合并，工具不会猜测。
+38 个文件具有可供三方合并的旧基线，9 个是新增文件；另外 9 个历史文件缺少完整旧字节。后者在目标精确匹配已知 before/after 哈希时可直接准备，否则必须人工合并，工具不会猜测。
 
 1. 查看 plan.json 对应的 `method`，对照目标 original、包内 payload 和可用的 base。
 2. 在 WORK 中另存审核后的合并文件，保留目标已有功能。不要在运行目录编辑，也不要直接删冲突标记当作解决。
@@ -163,7 +186,18 @@ python3 "$RELEASE/portable.py" report "$WORK/client-plan"
 
 ### 4.1 夹爪：使用自己的测量，不复制源站点数值
 
-复制 `templates/aperture-evidence.example.json` 到 WORK 并填写。需要本机 device_id、测量日期、量具/来源、单位 m、最小开口来源，以及至少两组**同一开口下的实际指面距离与软件 width 读数**。最大实际开口须在测量点中。
+先复制模板，后续所有编辑都在 WORK 中：
+
+```bash
+cp "$RELEASE/templates/aperture-evidence.example.json" "$WORK/aperture-evidence.json"
+cp "$RELEASE/templates/cameras.input.example.json" "$WORK/cameras.input.json"
+cp "$RELEASE/templates/site.input.example.json" "$WORK/site.input.json"
+for role in head_image left_image right_image; do
+  cp "$RELEASE/templates/sdk-camera.example.json" "$WORK/sdk-$role.json"
+done
+```
+
+填写 `aperture-evidence.json`。需要本机 device_id、测量日期、量具/来源、单位 m、最小开口来源，以及至少两组**同一开口下的实际指面距离与软件 width 读数**。最大实际开口须在测量点中。
 
 文件结构示例仅说明键，不提供可冒充本机证据的数值：
 
@@ -193,6 +227,8 @@ python3 "$RELEASE/portable.py" report "$WORK/client-plan"
 本包沿用已运行的三路 UVC 校正链，输入为 1280×720 BGR，输出 512×288。先从当前驱动配置定位各相机 NPZ；其中应有 serial、pixel_order、map_x、map_y、K。不要重新标定或更换原驱动映射。
 
 从对应相机的已有 SDK/工厂导出记录取得原始左右目 K、畸变以及 SDK 内部双目 R/T，按 `templates/sdk-camera.example.json` 整理。`T_m` 明确为米；若原 SDK 导出为毫米，只对平移除以 1000，R 不变。保持 SDK 原始左右目变换定义，不把它解释为相机到机器人坐标变换。记录真实来源；不得用单位矩阵代替未知 R。
+
+SDK 数据字段对应：`CameraInformation.camera_configuration.calibration_parameters_raw.left_cam/right_cam` 的 `fx,fy,cx,cy` 组成 `[[fx,0,cx],[0,fy,cy],[0,0,1]]`，`disto` 对应畸变；`stereo_transform` 对应 R/T。使用 raw 参数，不混用 rectified 参数。依据：[Stereolabs 标定说明](https://docs.stereolabs.com/docs/development/zed-sdk/modules/camera/camera-calibration/)。SDK 标定配置通常位于 Linux `/usr/local/zed/settings/SN<serial>.conf`，但不同分辨率/畸变模型不能靠猜键手动拼矩阵；使用已有、分辨率匹配的 SDK 导出。若目标尚无光学证据，必须由现场按 SDK 流程另行采集，这部分是目标设备数据，不能由公开仓库或作者标定代替。
 
 若已有完整 `camera-calibration-source.json`，可直接进入下一步；否则填写 `templates/cameras.input.example.json` 指向三台真实 NPZ 和 SDK JSON，再执行：
 
@@ -230,7 +266,16 @@ python3 "$RELEASE/portable.py" attach "$WORK/client-plan" \
 
 私密原件、暂存配置和备份位于 WORK，保持 0700。已有配置的权限/属主在安装时保留；新资源按 0600 安装，需由服务用户运行事务，或事先审核权限方案。
 
-保留目标 station.yaml 的原 client_root、client_python、robot_config、robot_rpc 等值；特别确认 robot_rpc 指向本机控制 NUC，不依赖源站点默认地址。首次升级先用同步导出；后台导出是独立可选开关 `station.yaml: background_export_enabled: true`，不是 robot.yaml 字段。
+保留目标 station.yaml 的原 client_root、client_python、robot_config、robot_rpc 等值；特别确认 robot_rpc 指向本机控制 NUC，不依赖源站点默认地址。检查原 `adapter_config.camera_backend: uvc` 与绝对 `camera_config` 路径；该 YAML 中每项须有 `serial`、`/dev/v4l/by-path/...video-index0` 的 `device`、`identity_confirmed: true`、`calibration`（对应 NPZ 路径）、`calibration_sha256`。保留本机已确认的 USB 身份与控制配置，不换成作者的设备路径。本包已补齐 `droid/robot_env.py` 和 `droid/misc/server_interface.py` 的 UVC/RPC 前置实现，并纳入三方合并。
+
+```bash
+"$CLIENT_PYTHON" "$RELEASE/check_camera_config.py" \
+  --robot-config "$WORK/robot.prepared.yaml" --setup "$WORK/site-assets/setup.json"
+```
+
+该检查只读 YAML/NPZ，不打开设备；它还核对采集端实际 NPZ 与 C5 证据使用同一字节。目标仅有 SDK/ZED 后端而没有本机 UVC 校正链时，尚不属于本教程的现有相机前提，不能把配置文字改成 uvc 就当完成迁移。
+
+首次升级先用同步导出；后台导出是独立可选开关 `station.yaml: background_export_enabled: true`，不是 robot.yaml 字段。
 
 ## 5. NUC 是否需要升级，以及如何构建
 
@@ -239,6 +284,7 @@ python3 "$RELEASE/portable.py" attach "$WORK/client-plan" \
 目标已具备相同反馈扩展且有其构建/反馈证据时，可保留；否则在 **NUC 容器内**按实际 `/app/droid` 等位置生成计划：
 
 ```bash
+: "${NUC_DROID:?填写 NUC DROID 根}" "${NUC_POLY_BUILD:?填写已有 build}" "${NUC_PREFIX:?填写工具链环境}"
 python3 "$RELEASE/portable.py" map-template --groups nuc \
   --root "nuc=$NUC_DROID" --out "$WORK/nuc-map.json"
 python3 "$RELEASE/portable.py" plan --map "$WORK/nuc-map.json" --out "$WORK/nuc-plan"
@@ -282,9 +328,12 @@ NUC 的 DROID 服务解释器可能为 Python 3.8；`portable.py` 与 `nuc_build
 ```bash
 "$CLIENT_PYTHON" "$RELEASE/run_checks.py" --junit "$WORK/package-tests.xml"
 "$CLIENT_PYTHON" "$RELEASE/run_checks.py" --client-root "$CLIENT_ROOT" \
+  --ui-root "$UI_ROOT" --droid-package "$DROID_PACKAGE" \
   --plan "$WORK/client-plan" --setup "$WORK/site-assets/setup.json" \
   --junit "$WORK/target-merge-tests.xml"
 ```
+
+目标模式必须提供 Client/UI/DROID 三个真实源码根和包含这三组全部文件的计划；漏项、错误目标路径或规划后源码变化会失败，不会拿 payload 自动补齐未选择文件。输出 reference_only_groups 表示 Policy/模型/NUC 仍只是包内参考代码，不能据此宣称其真实目标合并已验证。
 
 测试在临时副本中加载代码，运行真实本地 Parquet/视频编码读回以及模拟设备/API，不连机器人/服务器；通常需数分钟。可以把 Policy 及模型计划的**无私密配置**暂存文件带到同一审查环境，重复 `--plan` 一并覆盖。不要传输带 robot.yaml 的整个 Client WORK。
 
@@ -312,7 +361,9 @@ PY
 
 ```bash
 # 在各自服务所属主机分别执行；不要在一台不存在该服务的机器上机械地跑全部行。
+: "${UI_SERVICE:?填写目标 UI 服务名}"
 systemctl --user stop "$UI_SERVICE"
+: "${POLICY_SERVICE:?填写目标 Policy 服务名}"
 systemctl --user stop "$POLICY_SERVICE"
 
 python3 "$RELEASE/portable.py" report "$WORK/client-plan"
@@ -347,6 +398,8 @@ systemctl --user start "$UI_SERVICE"
 本地视频检查示例，三路分别运行：
 
 ```bash
+# DATASET 填已导出的某一侧 lerobot 目录绝对路径
+: "${DATASET:?填写本次待验收数据目录}"
 ffprobe -v error -count_frames -select_streams v \
   -show_entries stream=index,width,height,r_frame_rate,nb_read_frames -of json \
   "$DATASET/videos/observation.images.head_image/chunk-000/file-000.mp4"

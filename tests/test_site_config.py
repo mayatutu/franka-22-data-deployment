@@ -92,3 +92,29 @@ def test_camera_asset_build_and_mismatch(tmp_path):
     assert len(json.loads((tmp_path/'out.json').read_text()))==3
     spec['head_image']['serial']='wrong';p.write_text(json.dumps(spec))
     with pytest.raises(ValueError,match='mismatch'):camera_assets.build(p,tmp_path/'bad.json')
+
+
+def test_existing_uvc_maps_match_prepared_site_without_devices(tmp_path):
+    import hashlib
+    import yaml
+    import check_camera_config
+    from types import SimpleNamespace
+    from unittest.mock import patch
+    ids={role:str(12300000+i) for i,role in enumerate(('head_image','left_image','right_image'))}
+    rows=[];optics={}
+    for role,serial in ids.items():
+        path=tmp_path/(serial+'.npz')
+        np.savez(path,serial=np.array(serial),pixel_order=np.array('BGR'),K=np.eye(3),
+                 map_x=np.zeros((720,1280),np.float32),map_y=np.zeros((720,1280),np.float32))
+        sha=hashlib.sha256(path.read_bytes()).hexdigest()
+        rows.append(dict(serial=serial,device='/dev/v4l/by-path/fixture-'+serial+'-video-index0',
+                         identity_confirmed=True,calibration=str(path),calibration_sha256=sha))
+        optics[role]=dict(npz_sha256=sha)
+    uvc=tmp_path/'uvc.yaml';uvc.write_text(yaml.safe_dump(dict(version=1,cameras=rows)))
+    robot=tmp_path/'robot.yaml';robot.write_text(yaml.safe_dump(dict(adapter_config=dict(camera_backend='uvc',camera_config=str(uvc)))))
+    setup=tmp_path/'setup.json';setup.write_text(json.dumps(dict(camera_serials=ids,camera_calibration='optics.json')))
+    optical=tmp_path/'optics.json';optical.write_text(json.dumps(optics))
+    with patch.dict(sys.modules,{'cv2':SimpleNamespace()}):
+        assert check_camera_config.check(robot,setup)['status']=='pass'
+        optics['head_image']['npz_sha256']='0'*64;optical.write_text(json.dumps(optics))
+        with pytest.raises(ValueError,match='installed UVC map'):check_camera_config.check(robot,setup)

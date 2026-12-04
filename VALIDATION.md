@@ -1,3 +1,19 @@
+# v1.0.1：公开克隆首次升级复核
+
+2026-12-04。从公开仓库新克隆审查，修复了真实的首次使用阻塞；本轮没有 SSH、设备、控制器或服务调用。GitHub 克隆/发布是分发验证的一部分。
+
+- 新回归 `validation/first-user-tests.xml`：**100 主测试、20 子测试全部通过**，105.30 秒。覆盖原 90 项及新增目标计划缺项/路径绑定/源码漂移、公开 CLI 全事务、DROID 无重置/独立 RPC 生命周期、采集 NPZ 与 C5 证据一致性。
+- `validation/first-install-smoke.json`：公开 CLI 生成 56 个 payload 文件的完整方案，附加 1 个模拟资源，共 57 文件安装通过；56 个源码文件逐一核验安装与回滚哈希，附加资源回滚后隔离保留。只使用仓库内基线/源码，不读取作者其他目录。
+- 56 文件 = 38 个有旧基线、9 个新增、9 个旧基线字节缺失；缺旧字节分支使用“目标已是扩展版本”模拟。未知目标仍需审核合并。
+- 新增 `.gitattributes` 禁止换行转换，修复 Windows `core.autocrlf=true` 克隆导致 117 个校验失败；驱动改归 `droid` 组，README 的 Client 映射命令可执行。
+- 补齐冻结部署前置模块 `droid/robot_env.py`、`droid/misc/server_interface.py`；不再假定目标已具有作者的 UVC/RPC 改动。新 tests 使用设备/RPC mock 验证，未连接真实地址。
+- 180 个 Python 源文件 AST 与 README 中 22 个 Bash 命令块语法通过。安装工具/NUC 构建器仍只做本地检查，未做 Linux 控制器编译。
+- 测试主机 Python 3.10.9、pytest 9.0.3、NumPy 2.0.2、PyArrow 25.0.1、protobuf 6.33.6；FFmpeg libx264 可用。主机 Pillow 12.2.0 / websockets 16.0 超出目标依赖检查器范围，检查器正确返回不兼容；通过离线测试不等于确认这些版本可运行目标服务。目标必须按自己的锁定环境通过检查，不要为通过检查放宽范围。
+
+教程现在明确了本机变量/模板准备、pytest 安装位置、UVC 校正链前提、相机原始 SDK 参数、计划完整性检查和各主机分工。`check_camera_config.py` 只读配置和 NPZ。机器人、模型运行、NUC 编译、真实相机时序和最终 A/B 包必须由目标现场验收。
+
+下文保留 v1.0.0 的历史证据，不把新旧测试次数相加。
+
 # 本地验证记录
 
 2026-12-04；Windows、本地 Python 3.10、已安装 FFmpeg/PyArrow；没有网络、设备或服务调用。

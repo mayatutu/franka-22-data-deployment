@@ -493,7 +493,7 @@
       "sha256": "c26154ce45ce79b4aceb14273139aa825f7c76828b62f7586831b271aea1e52d"
     },
     {
-      "path": "external/repos/droid-runtime-local/droid/camera_utils/camera_readers/uvc_camera.py",
+      "path": "droid/camera_utils/camera_readers/uvc_camera.py",
       "base_sha256": "841318f1acb7a9e55194a73bbb5d5edfedb25acd421b03d74fffd63ffbbba272",
       "history": [
         {
@@ -1122,8 +1122,22 @@
       "history": [],
       "frozen_sha256": null,
       "sha256": "c0a70509614181cfe8c1c79c9ee1700abee810d6d5bdc68a2f9769b58eea8160"
+    },
+    {
+      "path": "droid/robot_env.py",
+      "base_sha256": "41cff898b9e3c3b465c3465fd4b9889db70edd9da4c083af1789ea335ad6e116",
+      "base_available": true,
+      "sha256": "c14631edf69c3fcd25247eef3c9550ed8e5f21dfdb2f32983b961e9ace7067ac",
+      "provenance": "Frozen deployed prerequisite: legacy-22 snapshot 2026-11-26; base before UVC/RPC lifecycle changes; embedded bytes, no external source needed"
+    },
+    {
+      "path": "droid/misc/server_interface.py",
+      "base_sha256": "a31de7179f4d2d0b9b241d7347ecddbdc7dae93a5ccec50f1bd5c222a36eeab1",
+      "base_available": true,
+      "sha256": "43fee187f7c560b670a0ab0d687b74a6e65fd891661fb7e134a3f882f33fc901",
+      "provenance": "Frozen deployed prerequisite: legacy-22 snapshot 2026-11-26; base before UVC/RPC lifecycle changes; embedded bytes, no external source needed"
     }
   ],
-  "release_id": "franka22-continuous-portable-v1",
+  "release_id": "franka22-continuous-portable-v1.0.1",
   "calibration_schema": "measured_points_v1"
 }

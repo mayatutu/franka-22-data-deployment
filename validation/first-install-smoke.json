@@ -1,0 +1,18 @@
+{
+  "status": "pass",
+  "payload_files": 56,
+  "installed_files": 57,
+  "groups": [
+    "client",
+    "droid",
+    "external",
+    "flux",
+    "nuc",
+    "plugins",
+    "policy",
+    "ui"
+  ],
+  "target_plan_assembly": "pass",
+  "rollback_all_hashes": "pass",
+  "scope": "repository-only generated fixture; no hardware or target-host validation"
+}

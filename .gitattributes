@@ -1,0 +1,3 @@
+# Payload/base checksums are over exact bytes, including original line endings.
+# Do not let clone-time core.autocrlf alter a verified release.
+* -text

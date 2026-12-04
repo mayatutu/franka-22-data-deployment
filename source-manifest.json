@@ -475,7 +475,7 @@
       "base_available": true
     },
     {
-      "path": "external/repos/droid-runtime-local/droid/camera_utils/camera_readers/uvc_camera.py",
+      "path": "droid/camera_utils/camera_readers/uvc_camera.py",
       "base_sha256": "841318f1acb7a9e55194a73bbb5d5edfedb25acd421b03d74fffd63ffbbba272",
       "history": [
         {
